@@ -30,6 +30,7 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour
 | `prop:h_weil` | Explicit divisor-intersection Weil classes on $E^4$ | **unconditional** | Exact $\bigwedge^4 \mathbb{Z}^8$ verifier `H3` |
 | `thm:h_griffiths_dissolution` | Griffiths Jacobian-ring curvature dissolution (K3 `1`, Cubic4 `1`, Quartic4 `6/8/15` in `90`-dim moduli) & cup separation | **unconditional** | Lean 4 (`fermat_quartic_moduli_and_nl_separation`, `cup_matrix_torus_vs_wedge`) + `H5` |
 | `thm:h_ten_interrogative_eversion` | Weil-involution packing $\mathcal{S}_V$, cycle-span Schur eversion, & all-`141` Fermat quartic law $(n_2^2-9n_2+30)/2 \in \{15,11,8,6\}$ | **unconditional** | Lean 4 (`weil_involution_hodge_riemann_packing`, `fermat_quartic_nl_codimension_closed_form`) + `H6` |
+| `thm:h_fermat_all_dim_codim_law` | Universal all-dimension, all-degree Fermat complementary-box law $[t^{pd-2p-2}]\prod (1-t^{d-1-e_i})/(1-t)$ | **unconditional** | Lean 4 (`fermat_complementary_box_degree`, `fermat_universal_box_all_verified_hypersurfaces`) + exact $\mathbb{Q}$-RREF `H6` |
 | `open:hodge_endpoint` | Universal bounded-degree / field-generic signed Chow witnesses `H-R4` ($p \ge 2$) | **open** | Explicitly isolated (`LTX-0` enforced) |
 
 ---

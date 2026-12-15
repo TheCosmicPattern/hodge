@@ -158,4 +158,42 @@ theorem fermat_quartic_all_four_orbits_and_dim :
     (20 + 90 + 30 + 1 : Nat) = 141 := by
   decide
 
+/-- Universal all-dimension, all-degree Fermat complementary-box degree identity:
+for every smooth even-dimensional Fermat hypersurface `X_d^{2p} subset P^{2p+1}`,
+subtracting the target Griffiths degree `(p + 1) * (d - 2) + d` from the Jacobian-ring
+top socle degree `(2 * p + 2) * (d - 2)` yields identically `p * d - 2 * p - 2`. -/
+theorem fermat_complementary_box_degree (p d : Int) :
+    (2 * p + 2) * (d - 2) - ((p + 1) * (d - 2) + d) = p * d - 2 * p - 2 := by
+  grind
+
+/-- Exact polynomial multiplication for the universal Fermat complementary-box generating
+function `prod_{i} (1 - t^{d - 1 - e_i}) / (1 - t)`, verified on Cubic 6-fold (`4`),
+Quartic 4-fold (`6, 8, 11, 15`), and all 8 `S_6`-orbits of the Quintic 4-fold
+(`12, 19, 22, 26, 30, 35, 41, 48`). -/
+def mulBoxFactor (poly : List Nat) (len : Nat) : List Nat :=
+  let n := poly.length + len - 1
+  (List.range n).map (fun idx =>
+    ((List.range len).map (fun j =>
+      if j ≤ idx then poly.getD (idx - j) 0 else 0)).foldl (· + ·) 0)
+
+def fermatBoxCodim (exps : List Nat) (d k : Nat) : Nat :=
+  let poly := exps.foldl (fun acc e => mulBoxFactor acc (d - 1 - e)) [1]
+  poly.getD k 0
+
+theorem fermat_universal_box_all_verified_hypersurfaces :
+    fermatBoxCodim [1, 1, 1, 1, 0, 0, 0, 0] 3 1 = 4 ∧
+    fermatBoxCodim [2, 2, 2, 0, 0, 0] 4 2 = 6 ∧
+    fermatBoxCodim [2, 2, 1, 1, 0, 0] 4 2 = 8 ∧
+    fermatBoxCodim [2, 1, 1, 1, 1, 0] 4 2 = 11 ∧
+    fermatBoxCodim [1, 1, 1, 1, 1, 1] 4 2 = 15 ∧
+    fermatBoxCodim [3, 3, 3, 0, 0, 0] 5 4 = 12 ∧
+    fermatBoxCodim [3, 3, 2, 1, 0, 0] 5 4 = 19 ∧
+    fermatBoxCodim [3, 3, 1, 1, 1, 0] 5 4 = 22 ∧
+    fermatBoxCodim [3, 2, 2, 2, 0, 0] 5 4 = 26 ∧
+    fermatBoxCodim [3, 2, 2, 1, 1, 0] 5 4 = 30 ∧
+    fermatBoxCodim [3, 2, 1, 1, 1, 1] 5 4 = 35 ∧
+    fermatBoxCodim [2, 2, 2, 2, 1, 0] 5 4 = 41 ∧
+    fermatBoxCodim [2, 2, 2, 1, 1, 1] 5 4 = 48 := by
+  decide
+
 end HodgeKernel

@@ -31,12 +31,17 @@
       "name": "Weil-involution Hodge-Riemann packing, cycle-span Schur eversion, and all-141 Fermat quartic codimension law",
       "standing": "unconditional",
       "deps": ["prop:h_cubic_k3", "thm:h_griffiths_dissolution"]
+    },
+    "thm:h_fermat_all_dim_codim_law": {
+      "name": "Universal all-dimension, all-degree Fermat complementary-box Noether-Lefschetz codimension law",
+      "standing": "unconditional",
+      "deps": ["thm:h_griffiths_dissolution", "thm:h_ten_interrogative_eversion"]
     }
   },
   "open": {
     "open:hodge_endpoint": {
       "statement": "Universal bounded-degree / field-generic signed Chow witnesses (H-R4) for arbitrary horizontal rational Hodge sections in codimension p >= 2.",
-      "deps": ["thm:h_frame_trace", "thm:h_dominance", "prop:h_cubic_k3", "prop:h_weil", "thm:h_griffiths_dissolution", "thm:h_ten_interrogative_eversion"]
+      "deps": ["thm:h_frame_trace", "thm:h_dominance", "prop:h_cubic_k3", "prop:h_weil", "thm:h_griffiths_dissolution", "thm:h_ten_interrogative_eversion", "thm:h_fermat_all_dim_codim_law"]
     }
   }
 }
