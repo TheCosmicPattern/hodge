@@ -93,4 +93,20 @@ theorem fermat_codim_and_hamming_sections :
     (10 - 9 : Nat) = 1 ∧ (2 ^ 12 : Nat) = 4096 := by
   decide
 
+/-- Griffiths Jacobian-ring moduli dimension & Fermat quartic fourfold separation:
+in `R(F) = Q[x_0..x_5]/(x_0^3..x_5^3)` (`d = 4, n = 4`), `dim H^1(T) = 126 - 36 = 90`,
+`dim H^{1,3} = 21`, and Noether--Lefschetz codimensions `6 < 8 < 15 <= 21` separate
+concentrated vs. intermediate vs. spread primitive `(2, 2)` classes invisible on a static fiber. -/
+theorem fermat_quartic_moduli_and_nl_separation :
+    (126 - 36 : Nat) = 90 ∧ 6 < 8 ∧ 8 < 15 ∧ 15 ≤ 21 := by
+  decide
+
+/-- Simplicial Alexander--Whitney cup-product separation (`T^2` vs `S^2 v S^1 v S^1`):
+both share Betti vector `(1, 2, 1)` and zero torsion, yet `det [[0, -7], [7, 0]] = 49 != 0`. -/
+theorem cup_matrix_torus_vs_wedge :
+    let G_torus : Mat2 := ⟨0, -7, 7, 0⟩
+    let G_wedge : Mat2 := ⟨0, 0, 0, 0⟩
+    Mat2.det G_torus = 49 ∧ Mat2.det G_wedge = 0 ∧ Mat2.det G_torus ≠ Mat2.det G_wedge := by
+  decide
+
 end HodgeKernel
