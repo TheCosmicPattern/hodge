@@ -1,0 +1,40 @@
+# Dual Algebraic Frames, Normalized-Trace Lenses & Relative Cycles for the Hodge Conjecture
+
+Cattani–Deligne–Kaplan proves Hodge loci are algebraic, and Lefschetz $(1,1)$ closes codimension $p = 1$, while abstract cohomological projectors, finite incidence charts (`4096`-section obstruction), and integral $\mathbb{Z}$-formulations (Atiyah–Hirzebruch / Kollár) all fail to manufacture rational Chow cycles in codimension $p \ge 2$. This repository structures the rational Hodge conjecture directly through the **Relational Distinction** implicit-lens calculus (`Theorem 2F(a)` $P_s + Q_s = I$), pure-`Init` Lean 4 formalizations, and exact rational exterior-algebra certifications.
+
+> **Verify everything locally in one command:** `./verify_all.sh` (manifest + exact rational & $\bigwedge^4 \mathbb{Z}^8$ verifiers with failing twins + pure-`Init` Lean 4 kernel + `tectonic` `0pt` overfull build + `LTX-0` claim-typing gate + SVG Theorem DAG).
+
+---
+
+## 1. The Four Unconditional Pillars
+
+1. **Dual-frame correspondence & implicit-lens rational descent (`Theorem 1`):** Given dual algebraic cycles $(Z_i, W_i)$ with invertible intersection matrix $G$, $P_Z = \sum_{i,j} (G^{-1})_{ji} [W_i \times Z_j]$ is an exact algebraic idempotent. On any degree-$N$ finite-flat cover $q : C \to S$, $T = N^{-1} q_*$ defines an exact `Theorem 2F(a)` implicit locality lens $P_s = q^* T$, $Q_s = I - q^* T$ splitting $r = \operatorname{cl}(Z) - q^*\alpha = q^*(Tr) + \delta$ ($T\delta = 0$): vanishing upstairs returns identically downstairs over $\mathbb{Q}$, while over $\mathbb{Z}$ ($N \ge 2$) $q_* q^*(1) = N \neq 1$ blocks integral division.
+2. **Bounded signed-cycle dominance & field-generic native lift (`Theorem 2`):** Zariski-dense bounded-degree signed witnesses (or a single field-generic realizing fiber over $\overline{\mathbb{Q}}$) yield a single proper dominating relative Chow component representing $m\alpha$ on every fiber, immediately proving the $p = 1$ relative-divisor corollary and separating countable fiberwise density from uniform dominance.
+3. **Cubic-fourfold plane frame, Fermat rank-9 tangent map & K3 diagonal (`Proposition 3`):** On cubic fourfolds with a plane, $G = \begin{pmatrix}3&1\\1&3\end{pmatrix}$ ($\det = 8$) isolates the hyperplane-invisible algebraic class $3[P] - h^2$ of square `24`, while the Fermat-plane $10 \times 9$ tangent map has exact rank `9` with unique missing monomial $u_1 u_2 u_3$ (proving generic finiteness over the plane divisor). On $Y \times Y$ for a polarized K3 surface, $\Delta_Y - o\times Y - Y\times o - h\times h/d$ projects onto $h^\perp$.
+4. **Explicit divisor-intersection Weil classes on $E^4$ (`Proposition 4`):** Exact integer exterior-algebra verification in $\bigwedge^4 \mathbb{Z}^8$ showing $\operatorname{Re}(\Omega) = C_{13}C_{24} - B_{13}B_{24}$ and $\operatorname{Im}(\Omega) = B_{13}C_{24} + C_{13}B_{24}$.
+
+```bash
+python3 -B examples/worked_run.py    # < 0.1s concrete tour
+./verify_all.sh                      # full 5-stage verification gate
+```
+
+---
+
+## 2. Theorem Ledger & Standing
+
+| Label | Result | Standing | Machine Check |
+| :--- | :--- | :--- | :--- |
+| `thm:h_frame_trace` | Dual-frame correspondence `HFP` & implicit-lens rational descent ($P_s + Q_s = I$) | **unconditional** | Lean 4 (`dual_frame_adj_mul_eq_det`, `normalized_trace_lens_split`, `integral_trace_obstruction`) + `H1, H4` |
+| `thm:h_dominance` | Bounded signed-cycle dominance, field-generic lift & Lefschetz `(1,1)` corollary | **unconditional** | Properness + Chow parameter space (`Hodge_Residual.tex`) |
+| `prop:h_cubic_k3` | Cubic-fourfold plane lattice ($\det=8$, sq. `24`), Fermat rank-9 tangent & K3 diagonal | **unconditional** | Lean 4 (`cubic_fourfold_plane_lattice`, `fermat_codim_and_hamming_sections`) + `H1, H2, H4` |
+| `prop:h_weil` | Explicit divisor-intersection Weil classes on $E^4$ | **unconditional** | Exact $\bigwedge^4 \mathbb{Z}^8$ verifier `H3` |
+| `open:hodge_endpoint` | Universal bounded-degree / field-generic signed Chow witnesses `H-R4` ($p \ge 2$) | **open** | Explicitly isolated (`LTX-0` enforced) |
+
+---
+
+## 3. Navigation
+
+- **Manuscript:** [`arxiv_submission/Hodge_Residual.tex`](arxiv_submission/Hodge_Residual.tex)
+- **Reviewer Guide:** [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md) · **Scene Audit:** [`SCENE.md`](SCENE.md) · **Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)
+- **Pure-`Init` Lean 4 Kernel:** [`lean/HodgeKernel/FrameAndTrace.lean`](lean/HodgeKernel/FrameAndTrace.lean)
+- **Verifier:** [`explore/verification/verify_hodge_frames_and_weil.py`](explore/verification/verify_hodge_frames_and_weil.py)

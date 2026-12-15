@@ -1,0 +1,13 @@
+name = "hodge_kernel"
+version = "1.0.0"
+defaultTargets = ["HodgeKernel", "check"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "HodgeKernel"
+
+[[lean_exe]]
+name = "check"
+root = "Main"

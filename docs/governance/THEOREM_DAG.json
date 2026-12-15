@@ -1,0 +1,32 @@
+{
+  "problem": "Hodge Conjecture (Dual Algebraic Frames, Trace Lenses & Relative Cycle Dominance)",
+  "paper": "arxiv_submission/Hodge_Residual.tex",
+  "nodes": {
+    "thm:h_frame_trace": {
+      "name": "Dual-frame correspondence projector and normalized-trace implicit lens",
+      "standing": "unconditional",
+      "deps": []
+    },
+    "thm:h_dominance": {
+      "name": "Bounded signed-cycle dominance, field-generic lift, and Lefschetz (1,1)",
+      "standing": "unconditional",
+      "deps": ["thm:h_frame_trace"]
+    },
+    "prop:h_cubic_k3": {
+      "name": "Cubic-fourfold plane lattice, Fermat rank-9 tangent map, and K3 diagonal",
+      "standing": "unconditional",
+      "deps": ["thm:h_frame_trace"]
+    },
+    "prop:h_weil": {
+      "name": "Explicit divisor-intersection Weil classes on E^4",
+      "standing": "unconditional",
+      "deps": ["thm:h_frame_trace"]
+    }
+  },
+  "open": {
+    "open:hodge_endpoint": {
+      "statement": "Universal bounded-degree / field-generic signed Chow witnesses (H-R4) for arbitrary horizontal rational Hodge sections in codimension p >= 2.",
+      "deps": ["thm:h_frame_trace", "thm:h_dominance", "prop:h_cubic_k3", "prop:h_weil"]
+    }
+  }
+}
