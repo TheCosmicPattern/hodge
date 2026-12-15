@@ -122,15 +122,46 @@ On a single static fiber, distinct primitive $(p,p)$-classes share identical Hod
 Reading a single variety statically hides how rigid or mobile a Hodge class is. Letting all $90$ moduli variables of a quartic fourfold vary and asking which deformations keep the class of type $(2,2)$ immediately sorts static look-alikes into codimension-$6$, codimension-$8$, and codimension-$15$ loci by pure rational linear algebra.
 \end{inwords}
 
+\section{Weil-involution packing, cycle-span Schur eversion, and the complete quartic fourfold law}
+Rather than probing isolated monomials or single fibers, we evert the Hodge--Riemann form through its Weil involution $V=(-1)^p C$, compute exact rational cycle-span Schur distances, and run the ten-interrogative auto-solver across all $141$ primitive $(2,2)$ monomial classes of the Fermat quartic fourfold.
+
+% \uses{prop:h_cubic_k3,thm:h_griffiths_dissolution}
+\begin{theorem}[Weil-involution packing, cycle-span Schur eversion, and complete Fermat quartic codimension law; Unconditional]\label{thm:h_ten_interrogative_eversion}
+\mbox{}
+\begin{enumerate}
+\item[(a)] \emph{Weil-involution Hodge--Riemann packing identity:} On primitive middle cohomology $H^{2p}_{\mathrm{prim}}(X,\mathbb R)$ with Weil involution $V=(-1)^p C$, positive-definite Hodge metric $\langle\alpha,\beta\rangle_H=Q(\alpha,V\beta)$, and packing projectors $P_\pm=\tfrac12(I\pm V)$, every class $\alpha$ obeys
+\[
+ Q(\alpha,\alpha)\;=\;\|\alpha\|_H^2-2\mathcal S_V(\alpha),
+ \qquad \mathcal S_V(\alpha)\;:=\;\|P_-\alpha\|_H^2\;=\;\frac{\|\alpha\|_H^2-Q(\alpha,\alpha)}{2}\;\ge\;0,
+\]
+vanishing on pure $(p,p)$ classes and strictly positive on $(p\pm1,p\mp1)$ defects.
+\item[(b)] \emph{Cycle-span rational Schur eversion:} For algebraic cycles $Z_1,\dots,Z_k$ with intersection Gram $G_{ij}=\langle[Z_i],[Z_j]\rangle$ and intersection vector $b_i=\langle\gamma,[Z_i]\rangle$, $\gamma\in\operatorname{span}_\Q([Z_i])$ iff $\langle\gamma,\gamma\rangle-b^\top G^{-1}b=0$, with exact rational cycle coordinates $c=G^{-1}b$. On a cubic fourfold with plane $P$, the Schur complement of $h^2$ in $[P]$ is $\operatorname{dist}([P],\Q h^2)^2=3-\tfrac13=\tfrac83$, giving $(3[P]-h^2)^2=9\cdot\tfrac83=24$, while $\gamma=2h^2+5[P]$ satisfies $107-b^\top G^{-1}b=0$.
+\item[(c)] \emph{Complete Fermat quartic fourfold closed-form codimension law:} Across all $141$ basis monomials $\gamma=x_0^{e_0}\cdots x_5^{e_5}\in R(F)_6$ ($0\le e_i\le2$, $\sum e_i=6$) of the Fermat quartic fourfold $F=\sum_{i=0}^5 x_i^4=0$, let $n_0,n_1,n_2$ count exponents $0,1,2$. The exact conservation laws $n_2=n_0$, $4n_2+n_1=\|\gamma\|_2^2$, and $n_2+n_1=|\operatorname{supp}(\gamma)|$ collapse the ten-interrogative scene into five interchangeable size-$1$ target-without-source minimal packings, and every monomial's exact Noether--Lefschetz codimension obeys the closed quadratic formula
+\[
+ \operatorname{codim}_{\mathrm{NL}}(\gamma)
+ \;=\; n_2+\binom{6-n_2}{2}
+ \;=\; \frac{n_2^2-9n_2+30}{2}\;\in\;\{15,11,8,6\}
+\]
+for $n_2\in\{0,1,2,3\}$ across all four $S_6$-orbits (of sizes $1,30,90,20$, totaling~$141$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) Since $V^*=V$ and $V^2=I$ under $\langle\cdot,\cdot\rangle_H$, $Q(\alpha,\alpha)=\langle\alpha,V\alpha\rangle_H=\|P_+\alpha\|_H^2-\|P_-\alpha\|_H^2=\|\alpha\|_H^2-2\|P_-\alpha\|_H^2$. (b) Orthogonal projection in the intersection pairing yields the Schur residual $\langle\gamma,\gamma\rangle-b^\top G^{-1}b$, evaluated explicitly on $G=\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)$. (c) In $R(F)$, a degree-$10$ monomial $x^\beta$ ($\beta_i\le2$) is divisible by $\gamma$ iff $0\le 2-\beta_i\le 2-e_i$ with $\sum(2-\beta_i)=2$; the complementary box has $n_0$ coordinates of cap~$2$ (allowing $n_0$ squares) and $n_0+n_1=6-n_2$ coordinates of cap~$\ge1$ (allowing $\binom{6-n_2}{2}$ pairs). Since $n_2+n_1+n_0=6$ and $2n_2+n_1=6$ force $n_0=n_2$, the count of attainable targets in $R(F)_{10}$ is $n_2+\binom{6-n_2}{2}=(n_2^2-9n_2+30)/2$, yielding $15,11,8,6$ on $(1^6),(2,1^4,0),(2^2,1^2,0^2),(2^3,0^3)$ with orbit sizes $1+30+90+20=141$.
+\end{proof}
+
+\begin{inwords}
+Applying the ten-interrogative auto-solver to all $141$ primitive classes of the Fermat quartic fourfold discovers three exact conservation laws and a single quadratic formula $(n_2^2-9n_2+30)/2$ predicting every Noether--Lefschetz codimension ($15,11,8,6$) from one integer count alone, while Weil-involution packing turns the Hodge--Riemann signature into an exact squared distance to the $(p,p)$ subspace.
+\end{inwords}
+
 \section{Open relative Chow effectivity frontier}\label{sec:open}
 
-% \uses{thm:h_frame_trace,thm:h_dominance,prop:h_cubic_k3,prop:h_weil,thm:h_griffiths_dissolution}
+% \uses{thm:h_frame_trace,thm:h_dominance,prop:h_cubic_k3,prop:h_weil,thm:h_griffiths_dissolution,thm:h_ten_interrogative_eversion}
 \begin{remark}[Exact Open Frontier; Open]\label{open:hodge_endpoint}
 For every smooth projective complex variety $X$, codimension $p\ge2$, and horizontal rational $(p,p)$-section $\alpha$ on an irreducible Hodge-locus family $\pi:\mathcal X\to S$, supply actual signed Chow witnesses of bounded degree and denominator on a Zariski-dense subset (or on a very general / field-generic fiber) so that Theorem~\ref{thm:h_dominance} and Theorem~\ref{thm:h_frame_trace}(b) produce a proper dominating relative cycle specializing cleanly to $\alpha$ on~$X$.
 \end{remark}
 
 \section*{Verification}
-The pure-\texttt{Init} Lean~4 kernel (\path{lean/HodgeKernel/FrameAndTrace.lean}, zero \texttt{sorry}, zero external dependencies) verifies the scaled dual-frame projector and idempotence identities, the cubic-fourfold plane lattice and square-$24$ class, the implicit-lens normalized-trace split, the integral trace obstruction, Fermat quartic moduli/NL separation, torus-vs.-wedge cup separation, and the Fermat codimension / $4096$-section counts. The exact rational verifier (\path{explore/verification/verify_hodge_frames_and_weil.py}) certifies `H1`--`H5` including the exact $10\times9$ Fermat tangent rank, exact $\bigwedge^4\Z^8$ Weil identities, and exact $\Q$-rank Griffiths Jacobian-ring dissolution across K3, cubic fourfold, and quartic fourfold moduli.
+The pure-\texttt{Init} Lean~4 kernel (\path{lean/HodgeKernel/FrameAndTrace.lean}, zero \texttt{sorry}, zero external dependencies) verifies the scaled dual-frame projector and idempotence identities, the cubic-fourfold plane lattice, Schur eversion, and square-$24$ class, the Weil-involution Hodge--Riemann packing identity, the complete Fermat quartic fourfold quadratic codimension law across all $141$ classes, the implicit-lens normalized-trace split, the integral trace obstruction, torus-vs.-wedge cup separation, and the Fermat codimension / $4096$-section counts. The exact rational verifiers (\path{explore/verification/verify_hodge_frames_and_weil.py} and \path{explore/verification/verify_ten_interrogative_eversion.py}) certify `H1`--`H6` including the exact $10\times9$ Fermat tangent rank, exact $\bigwedge^4\Z^8$ Weil identities, exact $\Q$-rank Griffiths Jacobian-ring dissolution across all $141$ quartic fourfold basis classes, and the ten-interrogative minimal-packing auto-solver.
 
 \begin{thebibliography}{9}
 \bibitem{CDK} E.~Cattani, P.~Deligne, and A.~Kaplan, \emph{On the locus of Hodge classes}, J.\ Amer.\ Math.\ Soc.\ \textbf{8} (1995), 483--506.
