@@ -1,14 +1,16 @@
-# Dual Algebraic Frames, Normalized-Trace Lenses & Relative Cycles for the Hodge Conjecture
+# Hodge conjecture — from cohomology to algebraic cycle witnesses
 
-Cattani–Deligne–Kaplan proves Hodge loci are algebraic, and Lefschetz $(1,1)$ closes codimension $p = 1$, while abstract cohomological projectors, finite incidence charts (`4096`-section obstruction), and integral $\mathbb{Z}$-formulations (Atiyah–Hirzebruch / Kollár) all fail to manufacture rational Chow cycles in codimension $p \ge 2$. This repository structures the rational Hodge conjecture directly through the **Relational Distinction** implicit-lens calculus (`Theorem 2F(a)` $P_s + Q_s = I$), pure-`Init` Lean 4 formalizations, and exact rational exterior-algebra certifications.
+**A hyperplane reading can miss an actual algebraic cycle.** On a cubic fourfold containing a plane, the intersection matrix has determinant 8 and the class $3[P]-h^2$ is orthogonal to $h^2$ but has square 24. The two readings of the cycle distinguish what a single projection cannot.
 
-> **Verify everything locally in one command:** `./verify_all.sh` (manifest + exact rational & $\bigwedge^4 \mathbb{Z}^8$ verifiers with failing twins + pure-`Init` Lean 4 kernel + `tectonic` `0pt` overfull build + `LTX-0` claim-typing gate + SVG Theorem DAG).
+The investigation develops dual algebraic frames, normalized trace on finite-flat covers, and bounded-degree relative cycle witnesses, alongside explicit cubic, K3 and exterior-algebra examples. The general rational Hodge conjecture remains open; a cohomological projector is not by itself an algebraic cycle.
 
----
+[Work a small example](examples/worked_run.py) · [Paper](arxiv_submission/Hodge_Residual.tex) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
 
-**Workshop connection.** A cohomological projector may determine a reading while leaving the algebraic-cycle target unresolved. The [source-arity and fiber criterion](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) formalizes that distinction in an abstract scene; it supplies neither a Chow cycle nor the necessary uniform algebraic degree bound. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+Verify: `./verify_all.sh` (Lean 4, exact rational and exterior-algebra checks, manifest, PDF and theorem ledger).
 
-## 1. The Four Unconditional Pillars
+<a id="1-the-four-unconditional-pillars"></a>
+
+## 1. Results and examples
 
 1. **Dual-frame correspondence & implicit-lens rational descent (`Theorem 1`):** Given dual algebraic cycles $(Z_i, W_i)$ with invertible intersection matrix $G$, $P_Z = \sum_{i,j} (G^{-1})_{ji} [W_i \times Z_j]$ is an exact algebraic idempotent. On any degree-$N$ finite-flat cover $q : C \to S$, $T = N^{-1} q_*$ defines an exact `Theorem 2F(a)` implicit locality lens $P_s = q^* T$, $Q_s = I - q^* T$ splitting $r = \operatorname{cl}(Z) - q^*\alpha = q^*(Tr) + \delta$ ($T\delta = 0$): vanishing upstairs returns identically downstairs over $\mathbb{Q}$, while over $\mathbb{Z}$ ($N \ge 2$) $q_* q^*(1) = N \neq 1$ blocks integral division.
 2. **Bounded signed-cycle dominance & field-generic native lift (`Theorem 2`):** Zariski-dense bounded-degree signed witnesses (or a single field-generic realizing fiber over $\overline{\mathbb{Q}}$) yield a single proper dominating relative Chow component representing $m\alpha$ on every fiber, immediately proving the $p = 1$ relative-divisor corollary and separating countable fiberwise density from uniform dominance.
@@ -43,3 +45,5 @@ python3 -B examples/worked_run.py    # < 0.1s concrete tour
 - **Reviewer Guide:** [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md) · **Scene Audit:** [`SCENE.md`](SCENE.md) · **Open Frontier:** [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)
 - **Pure-`Init` Lean 4 Kernel:** [`lean/HodgeKernel/FrameAndTrace.lean`](lean/HodgeKernel/FrameAndTrace.lean)
 - **Verifier:** [`explore/verification/verify_hodge_frames_and_weil.py`](explore/verification/verify_hodge_frames_and_weil.py)
+
+[Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales) · [Workshop map](https://github.com/TheCosmicPattern/TheCosmicPattern).
