@@ -6,6 +6,8 @@ Cattani–Deligne–Kaplan proves Hodge loci are algebraic, and Lefschetz $(1,1)
 
 ---
 
+**Workshop connection.** A cohomological projector may determine a reading while leaving the algebraic-cycle target unresolved. The [source-arity and fiber criterion](https://github.com/TheCosmicPattern/axioms/blob/main/axioms/residual_closure.md#source-arity-and-retained-return) formalizes that distinction in an abstract scene; it supplies neither a Chow cycle nor the necessary uniform algebraic degree bound. [Shared atlas](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#when-the-missing-relation-becomes-the-next-calculation).
+
 ## 1. The Four Unconditional Pillars
 
 1. **Dual-frame correspondence & implicit-lens rational descent (`Theorem 1`):** Given dual algebraic cycles $(Z_i, W_i)$ with invertible intersection matrix $G$, $P_Z = \sum_{i,j} (G^{-1})_{ji} [W_i \times Z_j]$ is an exact algebraic idempotent. On any degree-$N$ finite-flat cover $q : C \to S$, $T = N^{-1} q_*$ defines an exact `Theorem 2F(a)` implicit locality lens $P_s = q^* T$, $Q_s = I - q^* T$ splitting $r = \operatorname{cl}(Z) - q^*\alpha = q^*(Tr) + \delta$ ($T\delta = 0$): vanishing upstairs returns identically downstairs over $\mathbb{Q}$, while over $\mathbb{Z}$ ($N \ge 2$) $q_* q^*(1) = N \neq 1$ blocks integral division.
