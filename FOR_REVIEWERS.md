@@ -25,4 +25,4 @@ In Theorem 6, the sign of the Weil operator detects odd offsets from middle type
 
 ## Outside reports
 
-External counterexamples and audit notes are tracked here and via [the issue templates](https://github.com/TheCosmicPattern/hodge/issues/new/choose). None logged yet.
+The [witness question](https://github.com/TheCosmicPattern/hodge/issues/1) concerns the degree and denominator bounds in families. For an objection to a proof, identify the claim and the hypothesis that your example satisfies or violates. For a verifier that passes an incorrect result, give the revision, command, input, and expected calculation. In H1, for instance, exchanging the coefficients of the plane and hyperplane classes preserves the square 24 but changes the hyperplane pairing from 0 to 8. Checking the square alone would miss the exchange. [Report a mathematical objection or verifier failure](https://github.com/TheCosmicPattern/hodge/issues/new/choose).
