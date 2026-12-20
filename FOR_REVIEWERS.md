@@ -9,7 +9,8 @@
    - `H1`: cubic fourfold $G = \begin{pmatrix}3&1\\1&3\end{pmatrix}$ ($\det = 8$), $G^{-1}G = I_2$, hyperplane-invisible class $3[P]-h^2$ of square `24` + hyperplane-only blind failing twin.
    - `H2`: substitution in the cubic verifies that the marked plane lies on it. Two pencils through that fiber restrict to zero and to $tu_1u_2u_3$ on the plane. The nine tangent columns have rank nine, rising to ten when the obstructed direction is added.
    - `H3`: exact $\bigwedge^4 \mathbb{Z}^8$ exterior-algebra verification of both rational Weil classes on $E^4$ + wrong-permutation-sign failing twin.
-   - `H4`: on the same three sheets, $(2,1,0)$ has integral mean 1 and $(1,0,0)$ has mean $1/3$. Both residuals sum to zero. Only the first decomposition is integral. Lean's `three_sheet_integral_trace` proves the divisibility criterion for every integer triple. H4 also checks idempotence of the K3 primitive projector on the stated coordinates.
+   - `H4`: on the same three sheets, $(2,1,0)$ has integral mean 1 and $(1,0,0)$ has mean $1/3$. Both residuals sum to zero. Only the first decomposition is integral. Lean's `three_sheet_integral_trace` proves the divisibility criterion for every integer triple.
+   - For the K3 diagonal in part (c) of `prop:h_cubic_k3`, try the same primitive projection in another basis. In $(h,h+e,f)$, with $h^2=2$ and $e,f$ perpendicular to $h$, the class $h+e$ already has first coordinate zero. It still pairs to 2 with $h$. Subtracting its component along $h$ leaves $e$, whose coordinates in this basis are $(-1,1,0)$.
 
 ## Questions about the proofs
 
