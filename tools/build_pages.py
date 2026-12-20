@@ -113,11 +113,12 @@ def main() -> int:
     claims = {**dag["nodes"], **dag["open"]}
     for k, meta in claims.items():
         is_open = k in dag["open"]
+        title = meta["statement"] if is_open else meta["name"]
+        statement = (f'<a href="{html.escape(pdf_name)}#nameddest={html.escape(k)}">'
+                     f'{html.escape(title)}</a>')
         if is_open:
-            statement = "".join(f"<p>{html.escape(meta[field])}</p>"
-                                for field in ("statement", "target", "consequence"))
-        else:
-            statement = html.escape(meta["name"])
+            statement += "".join(f"<p>{html.escape(meta[field])}</p>"
+                                 for field in ("target", "consequence"))
         links = []
         for dep in meta["deps"]:
             related = claims[dep]
