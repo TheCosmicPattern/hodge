@@ -6,9 +6,11 @@ if not __debug__:
     raise SystemExit("Refuse optimized Python: all checks must remain active.")
 
 import argparse
+from collections import Counter
 import html
 import json
 from pathlib import Path
+from xml.etree import ElementTree
 
 if __package__:
     from . import sop_gate
@@ -99,13 +101,55 @@ def _render_svg(dag: dict) -> str:
             f'font-weight="600" fill="{fg}">{html.escape(k)}</text></a>'
         )
 
-    return (
+    diagram = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
         f'width="{width}" height="{height}" style="background:#fff;border:1px solid #e2e8f0;border-radius:8px">'
         + "".join(edges)
         + "".join(boxes)
         + "</svg>"
     )
+    check_drawn_prerequisites(diagram, dag)
+    return diagram
+
+
+def check_drawn_prerequisites(diagram: str, dag: dict) -> None:
+    """Compare the linked boxes and the lines actually touching them with the paper's graph."""
+    svg = ElementTree.fromstring(diagram)
+    claims = {**dag["nodes"], **dag["open"]}
+    boxes = {}
+    for link in svg.findall("{*}a"):
+        label = link.findtext("{*}text")
+        if label not in claims or label in boxes or link.get("href") != f"#{label}":
+            raise ValueError(f"Incorrect or repeated diagram label: {label}")
+        title = claims[label].get("name") or claims[label]["statement"]
+        if link.get("aria-label") != title or link.findtext("{*}title") != title:
+            raise ValueError(f"Diagram title does not identify {label}")
+        rect = link.find("{*}rect")
+        if rect is None:
+            raise ValueError(f"Missing box for {label}")
+        x, y, w, h = (float(rect.attrib[k]) for k in ("x", "y", "width", "height"))
+        boxes[label] = (x, x + w, y, y + h)
+    if boxes.keys() != claims.keys():
+        raise ValueError(f"Missing diagram labels: {sorted(claims.keys() - boxes.keys())}")
+
+    def at_edge(x, y, side):
+        matches = [label for label, box in boxes.items() if x == box[side] and box[2] <= y <= box[3]]
+        if len(matches) != 1:
+            raise ValueError(f"Line at ({x}, {y}) touches {len(matches)} claim boxes")
+        return matches[0]
+
+    drawn = Counter()
+    for line in svg.findall("{*}line"):
+        x1, y1, x2, y2 = (float(line.attrib[k]) for k in ("x1", "y1", "x2", "y2"))
+        style = line.get("stroke-dasharray", "none")
+        if style not in ("none", "4,3"):
+            raise ValueError(f"Unrecognized diagram line style: {style}")
+        drawn[at_edge(x1, y1, 1), at_edge(x2, y2, 0), style != "none"] += 1
+    expected = Counter((dep, label, label in dag["open"])
+                       for label, claim in claims.items() for dep in claim["deps"])
+    if drawn != expected:
+        raise ValueError(f"Diagram prerequisites differ: missing {list((expected - drawn).elements())}, "
+                         f"unexpected {list((drawn - expected).elements())}")
 
 
 def main() -> int:
@@ -160,7 +204,7 @@ a.btn{{display:inline-block;padding:0.5rem 0.9rem;background:#0f172a;color:#fff;
 <p>On a cubic fourfold containing a plane, the worked example constructs a class whose intersection with the squared hyperplane class is zero. Its self-intersection is 24. For a family of varieties, the harder question is where actual algebraic cycles representing a prescribed class can be found. One sufficient condition is a Zariski-dense set of fibers with a common denominator and a uniform degree bound.</p>
 <p><a class="btn" href="{html.escape(pdf_name)}">Read the paper (PDF)</a> <a href="OPEN_STATEMENTS.txt">Read the open question (plain text with formulas)</a></p>
 <h2>Theorem Dependency Graph</h2>
-<figure><figcaption>Select a label to see the claim and its prerequisites. Dashed lines identify results used to formulate the open question.</figcaption>{_render_svg(dag)}</figure>
+<figure><figcaption>Read each line from a prerequisite on the left to a claim on the right. Dashed lines lead to the open question. Select a label for the statement, its list of prerequisites and the corresponding passage in the paper.</figcaption>{_render_svg(dag)}</figure>
 <h2>Claim Standing Table</h2>
 <table><thead><tr><th>Label</th><th>Statement</th><th>Standing</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
