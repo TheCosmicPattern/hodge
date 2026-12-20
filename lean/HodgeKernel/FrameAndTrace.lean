@@ -17,7 +17,7 @@ implicit-lens descent architecture:
    `q_* delta = 0`, and `r = 0` upstairs forces `q_* r = 0` downstairs, while
    over `Int` (`N >= 2`) `q_* (q^* 1) = N != 1` (integral descent obstruction).
 4. Exact Fermat-plane cubic tangent-map codimension (`10 - 9 = 1`) and
-   4096-section Hamming obstruction (`2^12 = 4096`).
+   the number of binary words of length twelve (`2^12 = 4096`).
 -/
 
 namespace HodgeKernel
@@ -54,7 +54,7 @@ theorem dual_frame_idempotent_scaled (G : Mat2) :
 
 /-- Cubic-fourfold plane lattice `G = [[3, 1], [1, 3]]`:
 `det G = 8`, `3[P] - h^2` is orthogonal to `h^2` (`3*1 - 3 = 0`),
-and has self-intersection `(3, -1) G (3, -1)^T = 24`. -/
+and has self-intersection `(-1, 3) G (-1, 3)^T = 24` in the basis (h², [P]). -/
 theorem cubic_fourfold_plane_lattice :
     let G : Mat2 := ⟨3, 1, 1, 3⟩
     Mat2.det G = 8 ∧
@@ -159,6 +159,8 @@ theorem fermat_quartic_nl_codimension_closed_form (n2 n1 n0 : Int)
     rw [h2, h1]
     grind
 
+/-- In increasing order of the number of squared variables, the orbit
+sizes are 1, 30, 90, 20. H6 checks the actual exponent tuples in each. -/
 theorem fermat_quartic_all_four_orbits_and_dim :
     ((0 * 0 - 9 * 0 + 30 : Int) / 2 = 15) ∧
     ((1 * 1 - 9 * 1 + 30 : Int) / 2 = 11) ∧

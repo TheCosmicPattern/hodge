@@ -65,8 +65,13 @@ def check_h1_cubic_fourfold_frame():
     pair_h2 = Gv[0]
     self_int = sum(v[i] * Gv[i] for i in range(2))
     assert pair_h2 == 0 and self_int == 24
-    # Failing twin: hyperplane-only reading (1x1 projector [h^2]) maps v -> 0!
-    assert pair_h2 == 0 and self_int != 0
+    # Exchanging the two basis coefficients preserves the square because
+    # the matrix is symmetric under that exchange. The hyperplane pairing
+    # changes from zero to eight.
+    swapped = list(reversed(v))
+    Gswapped = [sum(row[j] * swapped[j] for j in range(2)) for row in G]
+    assert sum(x * y for x, y in zip(swapped, Gswapped)) == self_int
+    assert Gswapped[0] == 8
     return "H1 PASS: cubic fourfold G=[[3,1],[1,3]] (det=8), <3[P]-h^2, h^2>=0, (3[P]-h^2)^2=24 (hyperplane twin blind)"
 
 
