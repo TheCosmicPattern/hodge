@@ -266,9 +266,8 @@ def cup_matrix(faces, edge_values):
 
 
 def check_h5_griffiths_jacobian_and_cup_separation():
-    """H5: Exact Q-rank Griffiths curvature dissolution in Jacobian rings R(F)
-    (Fermat K3 codim 1, Cubic 4-fold codim 1, Quartic 4-fold 90-dim moduli separating
-    6 vs 8 vs 15 / 21) + simplicial cup-product & Z/2 torsion separation."""
+    """Compute first-order multiplication ranks and compare cup pairings
+    on two spaces with the same torsion-free homology."""
     def fermat_basis(num_vars, d, deg):
         res = []
         def rec(idx, rem, cur):

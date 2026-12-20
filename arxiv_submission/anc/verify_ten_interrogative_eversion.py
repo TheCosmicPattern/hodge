@@ -243,8 +243,14 @@ def main() -> int:
     # Exact Q conservation-law discovery on (WHAT=n2, WHEN=n1, WHERE=n0, WAY=L2, WITH=supp)
     num_cols = ("WHAT", "WHEN", "WHERE", "WAY", "WITH")
     M_num = [[Fraction(reads[c][i]) for c in num_cols] for i in range(141)]
-    ns = _nullspace_q(M_num)
-    assert len(ns) == 3  # 3 independent exact Q conservation laws locking 5 readers to 1 parameter!
+    # In column order (twos, ones, zeros, squared norm, support), check
+    # every stated identity on every monomial. Nullity alone is unchanged
+    # by exchanging the last two columns, which have different meanings.
+    laws = [(1, 0, -1, 0, 0), (4, 1, 0, -1, 0), (1, 1, 0, 0, -1)]
+    for law in laws:
+        assert all(sum(c * value for c, value in zip(law, row)) == 0 for row in M_num)
+    _, independent = _rref_q([list(map(Fraction, law)) for law in laws])
+    assert len(independent) == len(_nullspace_q(M_num)) == len(laws)
 
     # Law 1 four-face balance across all 10 interrogatives on all 141 classes
     cod_sizes = {"WHAT": 4, "WHEN": 7, "WHERE": 4, "WHICH": 3, "WITH": 7}
@@ -334,8 +340,9 @@ def main() -> int:
     print(
         "H6 PASS: Weil-involution packing S_V (0 pure vs 4 mixed), cubic-4fold Schur dist^2=8/3 "
         "(prim sq 24, membership dist^2=0), all 141 Fermat quartic R(F)_6 classes with 3 Q conservation laws "
-        "& size-1 L1c packings, and universal all-dimension Fermat complementary-box law verified by exact "
-        "Q-RREF across K3 (1), Cubic4 (1), Cubic6 (70 classes -> 4), Quartic4 (141 -> 6..15), "
+        "& five single observations sufficient for rank. Complementary-box counts match multiplication "
+        "in all tested monomials and Q-RREF on orbit representatives across K3 (1), Cubic4 (1), "
+        "Cubic6 (70 classes -> 4), Quartic4 (141 -> 6..15), "
         "and Quintic4 (580 classes, 8 orbits -> {12,19,22,26,30,35,41,48})."
     )
     return 0
