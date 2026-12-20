@@ -8,18 +8,16 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "explore" / "verification"))
-import verify_hodge_frames_and_weil as v
+from verify_hodge_frames_and_weil import main as run_examples
 
 
-def main() -> None:
-    print("=== Hodge: Dual Algebraic Frames, Trace Lens & Weil Classes Tour ===")
-    print("1.", v.check_h1_cubic_fourfold_frame())
-    print("2.", v.check_h2_fermat_tangent_rank9())
-    print("3.", v.check_h3_weil_classes_exact_exterior())
-    print("4.", v.check_h4_trace_lens_and_k3())
-    print("5.", v.check_h5_griffiths_jacobian_and_cup_separation())
-    print("WORKED RUN PASSED.")
+def main() -> int:
+    print("Hodge examples: algebraic cycles, moving planes, trace and cup products")
+    result = run_examples()
+    if result == 0:
+        print("WORKED RUN PASSED.")
+    return result
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
