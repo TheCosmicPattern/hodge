@@ -3,6 +3,7 @@
 ## What the checks establish
 
 1. **Lean 4 algebraic proofs** (pure `Init`, warnings treated as errors):
+   - Run `(cd lean && lake build && lake exe check)`. The build checks the declarations. The executable evaluates two classes in the basis $(h^2,[P])$. Both have self-intersection 24. Their pairings with $h^2$ are 0 for $3[P]-h^2$ and 8 for $3h^2-[P]$. The pairing distinguishes the classes even when their squares agree.
    - Inspect [`lean/HodgeKernel/FrameAndTrace.lean`](lean/HodgeKernel/FrameAndTrace.lean): verifies `dual_frame_adj_mul_eq_det`, `dual_frame_idempotent_scaled`, `cubic_fourfold_plane_lattice`, `normalized_trace_lens_split`, `integral_trace_obstruction`, and `fermat_codim_and_hamming_sections`.
 2. **Exact Rational & Exterior-Algebra Verifier (`explore/verification/verify_hodge_frames_and_weil.py`):**
    - `H1`: cubic fourfold $G = \begin{pmatrix}3&1\\1&3\end{pmatrix}$ ($\det = 8$), $G^{-1}G = I_2$, hyperplane-invisible class $3[P]-h^2$ of square `24` + hyperplane-only blind failing twin.

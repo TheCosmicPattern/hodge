@@ -4,18 +4,19 @@ verify_hodge_frames_and_weil.py -- Standalone exact rational & exterior-algebra
 verifier for the Hodge Dual-Frame Projector, Cubic-Fourfold Tangent Map,
 K3 Diagonal Projector, and Abelian Fourfold Weil Classes.
 
-Every positive assertion is paired with an explicit failing twin:
+The five checks use the following examples:
   H1. Cubic fourfold plane lattice G = [[3,1],[1,3]] (det = 8): exact rational
       projector P_Z = G^{-1} G = I_2, hyperplane-invisible class v = (-1, 3)
       satisfying <v, h^2> = 0 and <v, v> = 24; failing twin: hyperplane-only
       reading collapses v to 0 despite <v, v> = 24 != 0.
   H2. Explicit Fermat cubic plane tangent map f|_P + 3 sum_{i=1}^3 u_i^2 l_i = 0:
       exact 10 x 9 matrix over Q has exact rank 9 and unique cokernel basis
-      vector u_1 u_2 u_3 (proving generic finiteness over the plane divisor!).
+      vector represented by u_1 u_2 u_3. Proposition 3(b) uses this local
+      calculation in its argument about the incidence family.
   H3. Exact rational exterior algebra Lambda^*(Z^8) verification of both Weil
       classes on A = E^4 (E = C/(Z+iZ), action (i,i,-i,-i)):
       C_{13}C_{24} - B_{13}B_{24} and B_{13}C_{24} + C_{13}B_{24} equal Re(Omega)
-      and Im(Omega) identically with zero error!
+      and Im(Omega) coefficient by coefficient.
   H4. A three-sheet trace allows an integral diagonal part precisely when the
       sum is divisible by three. Check the rational split and the K3 projector.
   H5. Compute multiplication ranks and evaluate cup products on oriented faces.
@@ -72,7 +73,9 @@ def check_h1_cubic_fourfold_frame():
     Gswapped = [sum(row[j] * swapped[j] for j in range(2)) for row in G]
     assert sum(x * y for x, y in zip(swapped, Gswapped)) == self_int
     assert Gswapped[0] == 8
-    return "H1 PASS: cubic fourfold G=[[3,1],[1,3]] (det=8), <3[P]-h^2, h^2>=0, (3[P]-h^2)^2=24 (hyperplane twin blind)"
+    return (f"H1 PASS: determinant {det}; exchanging the class coordinates "
+            f"keeps the square {self_int} and changes the hyperplane pairing "
+            f"from {pair_h2} to {Gswapped[0]}.")
 
 
 def check_h2_fermat_tangent_rank9():
