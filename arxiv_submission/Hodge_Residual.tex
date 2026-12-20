@@ -133,6 +133,12 @@ Let $E=\C/(\Z+i\Z)$ and let $A=E^4$ carry the $\Q(i)$-action $(i,i,-i,-i)$. With
 \]
 \end{proposition}
 \begin{proof}
+Write $\omega_j=dx_j\wedge dy_j$. For $s=a+bi\in\Z[i]$ the map $f_s(z)=z_j+s z_k$ pulls back the origin-divisor class to
+\[
+ (dx_j+a\,dx_k-b\,dy_k)\wedge(dy_j+b\,dx_k+a\,dy_k)
+ =\omega_j+(a^2+b^2)\omega_k+aC_{jk}+bB_{jk}.
+\]
+Thus the two cross terms are realized by subtracting the factor classes with their actual multiplicities. Both multipliers used here have norm one. For $s=1+i$ the coefficient on $\omega_k$ would instead be two.
 Direct expansion in $\bigwedge^2 H^1(A,\Z)$ gives $dz_j\wedge d\bar z_k=B_{jk}-iC_{jk}$. Commuting $d\bar z_3$ past $dz_2$ introduces a minus sign, giving $\Omega=-(B_{13}-iC_{13})\wedge(B_{24}-iC_{24})=(C_{13}C_{24}-B_{13}B_{24})+i(B_{13}C_{24}+C_{13}B_{24})$.
 \end{proof}
 

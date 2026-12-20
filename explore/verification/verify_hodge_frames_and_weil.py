@@ -10,8 +10,8 @@ The five checks use the following examples:
       satisfying <v, h^2> = 0 and <v, v> = 24; failing twin: hyperplane-only
       reading collapses v to 0 despite <v, v> = 24 != 0.
   H2. Explicit Fermat cubic plane tangent map f|_P + 3 sum_{i=1}^3 u_i^2 l_i = 0:
-      exact 10 x 9 matrix over Q has exact rank 9 and unique cokernel basis
-      vector represented by u_1 u_2 u_3. Proposition 3(b) uses this local
+      the 10 x 9 matrix over Q has rank 9. The sole missing monomial
+      u_1 u_2 u_3 spans its cokernel. Proposition 3(b) uses this local
       calculation in its argument about the incidence family.
   H3. Exact rational exterior algebra Lambda^*(Z^8) verification of both Weil
       classes on A = E^4 (E = C/(Z+iZ), action (i,i,-i,-i)):
@@ -195,6 +195,15 @@ def check_h3_weil_classes_exact_exterior():
 
     # Verify exact identity dz_j ^ dzb_k = B_{jk} - i C_{jk}:
     for j, k in ((1, 3), (2, 4)):
+        # Pull dx and dy back along z_j + (a+bi) z_k before taking the
+        # product. The degree on the kth factor is a²+b².
+        for a, b in ((0, 0), (1, 0), (0, 1), (1, 1), (-2, 1)):
+            real = lin_comb([(ONE, dx(j)), ((a, 0), dx(k)), ((-b, 0), dy(k))])
+            imag = lin_comb([(ONE, dy(j)), ((b, 0), dx(k)), ((a, 0), dy(k))])
+            mixed = lin_comb([(ONE, wedge(real, imag)),
+                              (MONE, wedge(dx(j), dy(j))),
+                              ((-(a*a + b*b), 0), wedge(dx(k), dy(k)))])
+            assert mixed == lin_comb([((a, 0), C_div(j, k)), ((b, 0), B_div(j, k))])
         lhs = wedge(dz[j], dzb[k])
         rhs = lin_comb([(ONE, B_div(j, k)), (MI, C_div(j, k))])
         assert lhs == rhs, f"H3 divisor identity failed at ({j},{k})"
