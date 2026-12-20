@@ -429,6 +429,8 @@ def check_h5_griffiths_jacobian_and_cup_separation():
 
 
 def main() -> int:
+    expected = {"H1", "H2", "H3", "H4", "H5"}
+    observed = set()
     for fn in (
         check_h1_cubic_fourfold_frame,
         check_h2_fermat_tangent_rank9,
@@ -436,8 +438,17 @@ def main() -> int:
         check_h4_trace_lens_and_k3,
         check_h5_griffiths_jacobian_and_cup_separation,
     ):
-        print(fn())
-    print("ALL HODGE DUAL-FRAME, TANGENT & WEIL CHECKS PASSED (5/5).")
+        report = fn()
+        if not isinstance(report, str):
+            raise ValueError(f"{fn.__name__} returned no check report")
+        case, marker, detail = report.partition(" PASS: ")
+        if not marker or not detail.strip() or case not in expected or case in observed:
+            raise ValueError(f"{fn.__name__} returned an unexpected or duplicate report: {report!r}")
+        observed.add(case)
+        print(report)
+    if observed != expected:
+        raise ValueError(f"missing Hodge checks: {sorted(expected - observed)}")
+    print(f"ALL HODGE DUAL-FRAME, TANGENT & WEIL CHECKS PASSED ({len(observed)}/{len(expected)}).")
     return 0
 
 
