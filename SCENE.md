@@ -1,4 +1,4 @@
-# Scene-as-Carrier Audit — Hodge Conjecture
+# Hodge classes, cycle witnesses and trace
 
 - **Native Scene:** Smooth projective complex varieties $X$ and smooth projective families $\pi : \mathcal{X} \to S$ over algebraic Hodge loci (Cattani–Deligne–Kaplan), rational Chow groups $\mathrm{CH}^p(X)_{\mathbb{Q}}$, cycle-class maps $\operatorname{cl}_X$, intersection pairings $G$, and finite-flat rational trace lenses $T = N^{-1} q_*$.
 - **Retired Carriers:** Abstract finite incidence charts and Fano Hamming sections (`4096`-section obstruction `H9`), blind cohomological projectors lacking Chow lifts, and integral $\mathbb{Z}$-coefficient claims (refuted by Atiyah–Hirzebruch / Kollár).
@@ -6,7 +6,7 @@
 | Admissible Scene | Reading / Operator | Target | Preserved Offset / Law | Explicit Failing Twin |
 | :--- | :--- | :--- | :--- | :--- |
 | Algebraic cycles $(Z_i, W_i)$ | Dual-frame $P_Z = \sum(G^{-1})_{ji}[W_i\times Z_j]$ | Exact algebraic projector | $P_Z^2 = P_Z$, fixes $\operatorname{span}(Z_i)$ (`Thm 1(a)`) | Hyperplane-only reading blind to $3[P]-h^2$ (`H1`) |
-| Degree-$N$ finite-flat cover $q$ | Rational trace $T = N^{-1} q_*$ | Downstairs cycle descent | Implicit lens $r = q^*(Tr) + \delta$, $T\delta = 0$ (`Thm 1(b)`) | Integral $\mathbb{Z}$-trace $q_* q^*(1) = N \neq 1$ (`H4`) |
+| Degree-$N$ finite-flat cover $q$ | Rational trace $T = N^{-1} q_*$ | Downstairs cycle descent | $r = q^*(Tr) + \delta$ with $T\delta = 0$ (Theorem 1(b)) | On the three-sheet cover in H4, $(2,1,0)$ admits an integral decomposition and $(1,0,0)$ requires thirds. |
 | Smooth projective family $\mathcal{X}\to S$ | Bounded $(m, D)$ signed-cycle test | Dominating Chow component | Finite union of closed images; Lefschetz `(1,1)` (`Thm 2`) | Unbounded countable fiberwise density (`Hodge_Residual.tex`) |
 | Cubic fourfold / Fermat plane / $E^4$ | Exact intersection & $\bigwedge^4\mathbb{Z}^8$ | Explicit algebraic cycles | Rank-9 tangent (missing $u_1u_2u_3$); exact Weil classes (`Props. 3–4`) | Obstructed $u_1u_2u_3$ & wrong wedge sign (`H2, H3`) |
 | Polarized hypersurface deformations in $R(F)_d$ | Multiplication by the specified residue vector | Rank of its infinitesimal Hodge condition | Ranks 6, 8 and 15 among 90 directions for the quartic fourfold (Theorem 5) | A polynomial with rational coefficients still needs a rational Betti class and a geometric witness for a cycle claim. |

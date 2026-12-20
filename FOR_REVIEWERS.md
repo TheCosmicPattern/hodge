@@ -1,15 +1,17 @@
 # Review: results, questions and evidence
 
-## Ward 1 — Unconditional Results
-1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `< 3s`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
+## What the checks establish
+
+1. **Lean 4 algebraic proofs** (pure `Init`, warnings treated as errors):
    - Inspect [`lean/HodgeKernel/FrameAndTrace.lean`](lean/HodgeKernel/FrameAndTrace.lean): verifies `dual_frame_adj_mul_eq_det`, `dual_frame_idempotent_scaled`, `cubic_fourfold_plane_lattice`, `normalized_trace_lens_split`, `integral_trace_obstruction`, and `fermat_codim_and_hamming_sections`.
 2. **Exact Rational & Exterior-Algebra Verifier (`explore/verification/verify_hodge_frames_and_weil.py`):**
    - `H1`: cubic fourfold $G = \begin{pmatrix}3&1\\1&3\end{pmatrix}$ ($\det = 8$), $G^{-1}G = I_2$, hyperplane-invisible class $3[P]-h^2$ of square `24` + hyperplane-only blind failing twin.
    - `H2`: substitution in the cubic verifies that the marked plane lies on it. Two pencils through that fiber restrict to zero and to $tu_1u_2u_3$ on the plane. The nine tangent columns have rank nine, rising to ten when the obstructed direction is added.
    - `H3`: exact $\bigwedge^4 \mathbb{Z}^8$ exterior-algebra verification of both rational Weil classes on $E^4$ + wrong-permutation-sign failing twin.
-   - `H4`: exact $\mathbb{Q}$ normalized-trace lens ($r = q^*(Tr) + \delta$, $T\delta = 0$) + integral $\mathbb{Z}$-trace failing twin (`3 != 1`) + K3 primitive diagonal projector.
+   - `H4`: on the same three sheets, $(2,1,0)$ has integral mean 1 and $(1,0,0)$ has mean $1/3$. Both residuals sum to zero. Only the first decomposition is integral. H4 also checks idempotence of the K3 primitive projector on the stated coordinates.
 
-## Ward 2 — Three Hard Referee Questions
+## Questions about the proofs
+
 1. **Does this claim to solve the Hodge conjecture in codimension $p \ge 2$?**
    **No.** `open:hodge_endpoint` (`H-R4`) is explicitly typed `open` and enforced by `LTX-0`.
 2. **Why does this separate rational Hodge from integral Hodge?**

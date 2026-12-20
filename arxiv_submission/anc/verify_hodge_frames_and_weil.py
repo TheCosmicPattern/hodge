@@ -215,8 +215,15 @@ def check_h4_trace_lens_and_k3():
     delta = tuple(r[i] - qTr[i] for i in range(3))
     assert sum(delta) / 3 == 0
     assert tuple(qTr[i] + delta[i] for i in range(3)) == r
-    # Integral Z-trace failing twin: q_* q^*(1) = 3 != 1 (not invertible over Z!):
-    assert 3 * 1 != 1
+    # With the same degree-three cover, the only possible diagonal
+    # coefficient is the mean. Its integrality varies with the class.
+    for upstairs, expected in [((2, 1, 0), Fraction(1)), ((1, 0, 0), Fraction(1, 3))]:
+        mean = Fraction(sum(upstairs), len(upstairs))
+        assert mean == expected
+        residual = tuple(x - mean for x in upstairs)
+        assert sum(residual) == 0
+        assert tuple(mean + x for x in residual) == upstairs
+        assert all(x.denominator == 1 for x in residual) == (sum(upstairs) % 3 == 0)
 
     # K3 diagonal projector on H^2(Y) split into span(h) (+) h^perp (degree d = 2):
     # Matrix of P_prim = I - (1/d) h h^T on basis (h, e_1, e_2) with pairing diag(d, -2, -2):
@@ -231,7 +238,7 @@ def check_h4_trace_lens_and_k3():
         assert P_prim(pv) == pv
     assert P_prim((Fraction(1), Fraction(0))) == (0, 0)
     assert P_prim((Fraction(0), Fraction(1))) == (0, 1)
-    return "H4 PASS: normalized-trace lens (Q exact, Z twin 3!=1) & K3 primitive diagonal projector verified"
+    return "H4 PASS: degree-three diagonal coefficient 1 or 1/3 according to the class; zero-sum residual and K3 projector verified"
 
 
 def check_h5_griffiths_jacobian_and_cup_separation():
