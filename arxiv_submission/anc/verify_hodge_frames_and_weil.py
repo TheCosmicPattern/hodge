@@ -235,25 +235,29 @@ def check_h4_trace_lens_and_k3():
 
     # P(v) = v - (<h,v>/<h,h>) h. Use the same three coordinates first
     # in (h,e,f), with e,f perpendicular to h, then in (h,h+e,f).
-    def primitive(v, h_pairings):
-        coefficient = Fraction(sum(x * weight for x, weight in zip(v, h_pairings)),
-                               h_pairings[0])
-        a, b, c = v
-        return (a - coefficient, b, c)
+    def primitive(v, h, h_pairings):
+        degree = sum(x * weight for x, weight in zip(h, h_pairings))
+        coefficient = Fraction(sum(x * weight for x, weight in zip(v, h_pairings)), degree)
+        return tuple(x - coefficient * y for x, y in zip(v, h))
 
     for a, b, c in ((1, 0, 0), (0, 1, 0), (0, 0, 1), (Fraction(3, 2), 5, -7)):
-        ordinary = primitive((a, b, c), (2, 0, 0))
+        ordinary = primitive((a, b, c), (1, 0, 0), (2, 0, 0))
         assert ordinary == (0, b, c)
         # (a-b)h + b(h+e) + cf is the same input.
-        tilted = primitive((a-b, b, c), (2, 2, 0))
+        tilted = primitive((a-b, b, c), (1, 0, 0), (2, 2, 0))
         assert (tilted[0] + tilted[1], tilted[1], tilted[2]) == ordinary
-        assert primitive(tilted, (2, 2, 0)) == tilted
+        assert primitive(tilted, (1, 0, 0), (2, 2, 0)) == tilted
+        # In (e, h+e, f), the first basis vector pairs to zero with h;
+        # h has coordinates (-1,1,0) and still has square two.
+        moved = primitive((b-a, a, c), (-1, 1, 0), (0, 2, 0))
+        assert moved == (b, 0, c)
+        assert (moved[1], moved[0]+moved[1], moved[2]) == ordinary
 
     # The class h+e has coordinates (0,1,0) in the second basis.
     # Erasing its first coordinate twice fixes it, yet <h,h+e> = 2.
-    assert primitive((0, 1, 0), (2, 2, 0)) == (-1, 1, 0)
+    assert primitive((0, 1, 0), (1, 0, 0), (2, 2, 0)) == (-1, 1, 0)
     return ("H4 PASS: degree-three diagonal coefficients 1 and 1/3; "
-            "the primitive part of h+e is e in both bases.")
+            "the primitive part of h+e is e in all three bases.")
 
 
 def cup_matrix(faces, edge_values):
