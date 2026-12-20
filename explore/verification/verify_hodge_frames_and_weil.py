@@ -22,6 +22,10 @@ Every positive assertion is paired with an explicit failing twin:
 """
 from __future__ import annotations
 
+if not __debug__:
+    raise SystemExit("Refuse optimized Python: all checks must remain active.")
+
+
 from fractions import Fraction
 import sys
 

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """worked_run.py -- <0.1s concrete tour of Hodge dual frames, Fermat rank-9 tangent, and Weil classes."""
+
+if not __debug__:
+    raise SystemExit("Refuse optimized Python: all checks must remain active.")
+
 from pathlib import Path
 import sys
 
