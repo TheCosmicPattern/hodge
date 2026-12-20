@@ -29,7 +29,7 @@
       ]
     },
     "thm:h_griffiths_dissolution": {
-      "name": "Griffiths Jacobian-ring curvature dissolution and simplicial cup separation",
+      "name": "First-order Hodge-type restrictions and simplicial cup products",
       "standing": "unconditional",
       "deps": [
         "thm:h_dominance",

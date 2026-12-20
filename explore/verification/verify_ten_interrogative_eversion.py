@@ -2,13 +2,10 @@
 """Exact Ten-Interrogative Minimal-Packing, Universal Fermat Box Law & Eversion for Hodge (H6).
 
 Zero floats, zero third-party dependencies.
-Provenance (400-year mathematical & typological lineage):
-  - Typological minimal-packing systems: Haspelmath (1997), Cysouw (2003), Idiatov (2007)
-    establish empirically that natural-language interrogative paradigms pack distinctions
-    minimally via dualities, syncretism, and relational offsets. Every interrogative slot
-    below is bound faithfully to its Jacobian-ring / IVHS role, and every guarantee derives
-    strictly from the maps, conservation laws, Weil involution, Schur complements, and
-    Reiter (1987) minimal hitting sets.
+Sources:
+  - Haspelmath (1997), Cysouw (2003) and Idiatov (2007) motivate the observation
+    labels. The finite minimality calculation tests which observations separate
+    every two monomials of different multiplication rank (Reiter, 1987).
   - Algebraic geometry & linear-algebra lineage: Schur (1917), Atiyah-Hirzebruch (1962),
     Griffiths (1969), Shioda (1979), Reiter (1987), Cattani-Deligne-Kaplan (1995),
     Voisin (2002-2003).

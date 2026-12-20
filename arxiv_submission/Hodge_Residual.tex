@@ -135,23 +135,39 @@ Let $E=\C/(\Z+i\Z)$ and let $A=E^4$ carry the $\Q(i)$-action $(i,i,-i,-i)$. With
 Direct expansion in $\bigwedge^2 H^1(A,\Z)$ gives $dz_j\wedge d\bar z_k=B_{jk}-iC_{jk}$. Commuting $d\bar z_3$ past $dz_2$ introduces a minus sign, giving $\Omega=-(B_{13}-iC_{13})\wedge(B_{24}-iC_{24})=(C_{13}C_{24}-B_{13}B_{24})+i(B_{13}C_{24}+C_{13}B_{24})$.
 \end{proof}
 
-\section{Griffiths curvature dissolution in Jacobian rings and cup-product separation}
-On a single static fiber, distinct primitive $(p,p)$-classes share identical Hodge type and rational Betti rank. Varying the smooth hypersurface across its full moduli space $H^1(T_X)\cong R(F)_d$ and dissolving first-order Griffiths period curvature ($\bar\nabla_v\alpha=\operatorname{KS}(v)\smile\alpha=0$) separates Hodge loci by exact $\Q$-linear rank.
+\section{First-order variation of Hodge type and cup products}
+Which infinitesimal hypersurface deformations preserve a given primitive
+middle residue vector's type? The permitted directions form the kernel of
+multiplication by that vector in the Jacobian ring. Its rank counts the
+independent first-order restrictions. We use polynomial representatives
+over $\Q$ in the examples below; a rational Betti class is an additional
+geometric condition.
 
 % \uses{thm:h_dominance,prop:h_cubic_k3}
-\begin{theorem}[Griffiths Jacobian-ring curvature dissolution and cup separation; Unconditional]\label{thm:h_griffiths_dissolution}\mbox{}
+\begin{theorem}[Infinitesimal Hodge conditions and cup products; Unconditional]\label{thm:h_griffiths_dissolution}\mbox{}
 \begin{enumerate}
-\item[(a)] For a smooth Fermat hypersurface $F=\sum_{i=0}^{n+1}x_i^d=0$ of even dimension $n=2p$ with Jacobian ring $R(F)=\Q[x_0,\dots,x_{n+1}]/(x_0^{d-1},\dots,x_{n+1}^{d-1})$, the infinitesimal Noether--Lefschetz codimension of $\alpha\in H^{p,p}_{\mathrm{prim}}(X)\cong R(F)_{(p+1)d-n-2}$ equals the exact $\Q$-rank of multiplication $v\mapsto v\cdot\alpha:R(F)_d\to R(F)_{(p+2)d-n-2}$:
+\item[(a)] For a smooth Fermat hypersurface $F=\sum_{i=0}^{n+1}x_i^d=0$ of even dimension $n=2p$, put $R(F)=\C[x_0,\dots,x_{n+1}]/(x_0^{d-1},\dots,x_{n+1}^{d-1})$. For $\alpha\in H^{p,p}_{\mathrm{prim}}(X)\cong R(F)_{(p+1)d-n-2}$, the infinitesimal condition in the polynomial deformation space has codimension equal to the complex rank of $v\mapsto v\alpha:R(F)_d\to R(F)_{(p+2)d-n-2}$. With the rational monomials below the matrix has the same rank over $\Q$:
 \begin{itemize}
 \item Fermat quartic K3 ($n=2,d=4$): $\dim R(F)_4=19$ (polarized deformations), $\dim H^{0,2}=1$, codimension $=1$;
 \item Fermat cubic fourfold ($n=4,d=3$): $\dim H^1(T)=20$, $\dim H^{1,3}=1$, codimension $=1$ (Hassett divisors);
 \item Fermat quartic fourfold ($n=4,d=4$): $\dim H^1(T)=90$, $\dim H^{1,3}=21$, separating the primitive $(2,2)$ monomials $x_0^2x_1^2x_2^2$, $x_0^2x_1^2x_2x_3$, and $x_0x_1x_2x_3x_4x_5$ into exact Noether--Lefschetz codimensions $6$, $8$, and $15$ respectively.
 \end{itemize}
-\item[(b)] Rational Betti counts alone fail to detect multiplicative intersection structure: the $7$-vertex torus $T^2$ and the wedge $S^2\vee S^1\vee S^1$ share identical Betti vector $(1,2,1)$ and zero torsion, yet their Alexander--Whitney cup-product matrices have determinants $49\ne0$ versus~$0$.
+\item[(b)] The $7$-vertex torus $T^2$ and the wedge $S^2\vee S^1\vee S^1$ have the same Betti vector $(1,2,1)$ and torsion-free homology. The rational cup pairing in degree one has rank two on the torus and zero on the wedge. The particular integral cocycles below give determinants $49$ and $0$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(a) By Griffiths' residue theorem \cite{Voisin}, Kodaira--Spencer cup product identifies with polynomial multiplication $R(F)_d\times R(F)_{(p+1)d-n-2}\to R(F)_{(p+2)d-n-2}$. On the Fermat ring $R(F)$, monomials with exponents $\le d-2$ form an exact $\Q$-basis; exact Gaussian elimination over $\Q$ (\texttt{H5}) computes the exact dimensions $(19,1)$, $(20,1)$, $(90,21)$ and ranks $1$, $1$, and $(6,8,15)$ with zero floating-point error. (b) Direct evaluation of $\det\bigl(\begin{smallmatrix}0&-7\\7&0\end{smallmatrix}\bigr)=49\ne0$ versus the zero matrix on the wedge.
+(a) By Griffiths' residue description \cite{Voisin}, Kodaira--Spencer cup product identifies with polynomial multiplication $R(F)_d\times R(F)_{(p+1)d-n-2}\to R(F)_{(p+2)d-n-2}$. The surviving monomials have all exponents at most $d-2$. In these bases \texttt{H5} computes dimensions $(19,1)$, $(20,1)$, $(90,21)$ and ranks $1$, $1$, and $(6,8,15)$.
+
+(b) Take the square lattice modulo $\{(x,y):x+2y=0\bmod 7\}$.
+Its fundamental domain has seven unit squares. Triangulate along the
+$(1,1)$ diagonals and orient the surface clockwise. The horizontal and
+vertical displacement cocycles integrate to $-7$ in that order and
+$+7$ in reverse order. Each square contributes one signed unit of area.
+These cocycles span rational cohomology; their integral periods on the
+lattice basis $(7,0),(-2,1)$ have determinant seven. This accounts for
+the factor $49$ in the pairing determinant. On the wedge take a unit
+cocycle on each circle. Both restrict to zero on the sphere representing
+the fundamental $2$-cycle, so every product evaluates to zero.
 \end{proof}
 
 \begin{inwords}
@@ -159,7 +175,16 @@ Reading a single variety statically hides how rigid or mobile a Hodge class is. 
 \end{inwords}
 
 \section{Weil-involution packing, Schur eversion, and the universal Fermat complementary-box law}
-Rather than probing isolated monomials or single fibers, we evert the Hodge--Riemann form through its Weil involution $V=C$, compute exact rational cycle-span Schur distances \cite{Schur}, and extract conservation laws and minimal packings \cite{Reiter} across Griffiths Jacobian rings \cite{Griffiths,Shioda}. Following typological studies of minimal-packing interrogative systems \cite{Haspelmath,Cysouw,Idiatov}---which show empirically that natural-language inquiry paradigms compress distinctions via dualities and relational offsets rather than uncoupled atomic lists---each of the ten role maps below is bound faithfully to its Jacobian-ring datum, and every algebraic theorem follows strictly from the maps, conservation laws, and complementary-box generating functions.
+The Weil operator records the parity of a Hodge-type offset. The Schur
+complement tests membership in a definite cycle span \cite{Schur}.
+For Fermat monomials, the question is which recorded quantity suffices
+to recover a multiplication rank \cite{Griffiths,Shioda}. The companion
+program labels its observations using interrogatives inspired by language
+typology \cite{Haspelmath,Cysouw,Idiatov}. Its minimal-set calculation
+\cite{Reiter} compares monomials of unequal rank and asks which observations
+distinguish every such comparison. For example, all $90$ permutations
+of $(2,2,1,1,0,0)$ have rank eight. Knowing the number of twos identifies
+their common rank while leaving the occupied positions undetermined.
 
 % \uses{prop:h_cubic_k3,thm:h_griffiths_dissolution}
 \begin{theorem}[Weil-involution packing, cycle-span Schur eversion, and complete Fermat quartic codimension law; Unconditional]\label{thm:h_ten_interrogative_eversion}

@@ -16,9 +16,9 @@ Every positive assertion is paired with an explicit failing twin:
       classes on A = E^4 (E = C/(Z+iZ), action (i,i,-i,-i)):
       C_{13}C_{24} - B_{13}B_{24} and B_{13}C_{24} + C_{13}B_{24} equal Re(Omega)
       and Im(Omega) identically with zero error!
-  H4. Exact normalized-trace implicit lens (T q* = I over Q, r = q*(Tr) + delta,
-      T delta = 0) + integral Z-trace failing twin (N = 2: q_* q*(1) = 2 != 1)
-      + K3 diagonal projector idempotence on h^perp.
+  H4. A three-sheet trace allows an integral diagonal part precisely when the
+      sum is divisible by three. Check the rational split and the K3 projector.
+  H5. Compute multiplication ranks and evaluate cup products on oriented faces.
 """
 from __future__ import annotations
 
@@ -246,6 +246,25 @@ def check_h4_trace_lens_and_k3():
     return "H4 PASS: degree-three diagonal coefficient 1 or 1/3 according to the class; zero-sum residual and K3 projector verified"
 
 
+def cup_matrix(faces, edge_values):
+    """Evaluate two integral 1-cocycles on an oriented triangular 2-cycle."""
+    matrix = [[0, 0], [0, 0]]
+    boundary = {}
+    for face in faces:
+        a, b, c = sorted(face)
+        inversions = sum(face[i] > face[j] for i, j in ((0, 1), (0, 2), (1, 2)))
+        sign = (-1) ** inversions
+        for edge, coefficient in (((a, b), 1), ((b, c), 1), ((a, c), -1)):
+            boundary[edge] = boundary.get(edge, 0) + sign * coefficient
+        left, right = edge_values(a, b), edge_values(b, c)
+        assert tuple(x + y for x, y in zip(left, right)) == edge_values(a, c)
+        for i in range(2):
+            for j in range(2):
+                matrix[i][j] += sign * left[i] * right[j]
+    assert all(coefficient == 0 for coefficient in boundary.values())
+    return matrix
+
+
 def check_h5_griffiths_jacobian_and_cup_separation():
     """H5: Exact Q-rank Griffiths curvature dissolution in Jacobian rings R(F)
     (Fermat K3 codim 1, Cubic 4-fold codim 1, Quartic 4-fold 90-dim moduli separating
@@ -285,11 +304,40 @@ def check_h5_griffiths_jacobian_and_cup_separation():
     assert (dv_q4, dt_q4) == (90, 21)
     assert (rk_q4_6, rk_q4_8, rk_q4_15) == (6, 8, 15)
 
-    # Failing twin: static single-fiber Betti/cup blindness (T^2 vs S^2 v S^1 v S^1 share Betti (1,2,1))
-    det_torus = 0 * 0 - (-7) * 7
-    det_wedge = 0 * 0 - 0 * 0
-    assert det_torus == 49 and det_wedge == 0 and det_torus != det_wedge
-    return (f"H5 PASS: Griffiths Jacobian-ring curvature dissolution: K3(1/1), Cubic4(1/1), "
+    # Quotient the square lattice by x+2y = 0 mod 7. Subdivide each square
+    # on its (1,1) diagonal and use clockwise orientation on both triangles.
+    torus = []
+    for i in range(7):
+        east, north, diagonal = ((i + k) % 7 for k in (1, 2, 3))
+        torus.extend(((i, north, diagonal), (i, diagonal, east)))
+    steps = {1: (1, 0), 2: (0, 1), 3: (1, 1),
+             4: (-1, -1), 5: (0, -1), 6: (-1, 0)}
+    def lattice_edge(a, b):
+        return steps[(b - a) % 7]
+
+    product = cup_matrix(torus, lattice_edge)
+    assert product == [[0, -7], [7, 0]]
+    assert cup_matrix([face[::-1] for face in torus], lattice_edge) == [[0, 7], [-7, 0]]
+    # Attach two circles at vertex 0 of a tetrahedral sphere. Each circle
+    # cocycle has unit period and vanishes on every edge of the sphere.
+    sphere = [(1, 2, 3), (0, 3, 2), (0, 1, 3), (0, 2, 1)]
+    def circle_edge(a, b):
+        return (int((a, b) == (4, 5)), int((a, b) == (6, 7)))
+
+    for j, loop in enumerate(((0, 4, 5, 0), (0, 6, 7, 0))):
+        periods = [0, 0]
+        for a, b in zip(loop, loop[1:]):
+            value = circle_edge(min(a, b), max(a, b))
+            orientation = 1 if a < b else -1
+            for k in range(2):
+                periods[k] += orientation * value[k]
+        assert periods == [int(k == j) for k in range(2)]
+    wedge = cup_matrix(sphere, circle_edge)
+    assert wedge == [[0, 0], [0, 0]]
+    det_torus = product[0][0] * product[1][1] - product[0][1] * product[1][0]
+    det_wedge = wedge[0][0] * wedge[1][1] - wedge[0][1] * wedge[1][0]
+    assert (det_torus, det_wedge) == (49, 0)
+    return (f"H5 PASS: Jacobian-ring multiplication ranks: K3(1/1), Cubic4(1/1), "
             f"Quartic4 90-dim moduli codims=({rk_q4_6}, {rk_q4_8}, {rk_q4_15})/21; "
             f"Cup(T^2) det={det_torus} vs wedge det={det_wedge}")
 
