@@ -28,3 +28,14 @@ When several genuine traces $p_j:A\to B_j$ concern the **same** upstairs class, 
 $$A/(I+\ker P)\simeq \operatorname{im}P/P(I).$$
 
 Apply the first isomorphism theorem to $a\mapsto P(a)+P(I)$. Separate vanishing of each quotient obstruction does not suffice: on $A=\mathbb Z^2$, with coordinate projections and $I=\mathbb Z(1,1)$, every individual trace lies in its own projected image of $I$ yet $(1,0)\notin I+\ker P$. The joint obstruction is the full integral difference of the two readings. This abstract example concerns simultaneous admissibility, not an assertion that arbitrary Chow maps have these coefficients. For geometric use, both the common upstairs class and the actual allowed corrections must be established.
+
+## Where can the integral obstruction accumulate through a tower?
+
+For actual composable degree relations $A\overset{p}{\longrightarrow}B\overset{q}{\longrightarrow}C$ with pullbacks $i:B\to A$, $j:C\to B$, suppose $pi=N\,\mathrm{id}_B$ and $qj=M\,\mathrm{id}_C$ for positive integers $N,M$. The composite has exact obstruction $O=\operatorname{im}(qp)/(NM C)$, with the filtration
+
+$$NM C\ \subseteq\ Nq(B)\ \subseteq\ q(\operatorname{im}p).$$
+
+It follows that $O$ has a subgroup $Nq(B)/(NM C)$ killed by $M$, with quotient $q(\operatorname{im}p)/Nq(B)$ killed by $N$. The first subgroup is the image of $q(B)/MC$ under multiplication by $N$; the quotient is the image of $\operatorname{im}p/NB$ under $q$. These maps follow directly from the displayed inclusions; they need not be injective. Indeed their kernels retain, respectively, torsion in the second trace obstruction and first-trace classes killed upon taking the second trace. Consequently the composite obstruction can retain an integral extension that neither stage's scalar annihilator describes. A tower does not automatically split into independently chosen obstructions.
+
+For $A=B=C=\mathbb Z$, $p=q=\mathrm{id}$ and $i=j=2\,\mathrm{id}$, both individual obstructions are $\mathbb Z/2$, whereas the composite obstruction is $\mathbb Z/4$. Contrast the actual maps $p=2\,\mathrm{id},i=\mathrm{id},q=\mathrm{id},j=2\,\mathrm{id}$: the first obstruction is zero and the composite is $\mathbb Z/2$. The relevant relation is the group inclusion filtration, not the degrees considered in isolation. With actual finite-flat maps the projection formulas must hold in the chosen category. This constructs the integral obstruction filtration; it does not assert geometric descent of arbitrary Hodge classes. The [integral homotopy scene](https://github.com/TheCosmicPattern/bsd/blob/main/SCENE.md#which-scalar-annihilators-actually-have-an-integral-homotopy) likewise needs its actual integral groups, not merely the annihilator.
+
