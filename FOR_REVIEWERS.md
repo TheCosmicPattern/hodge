@@ -1,4 +1,4 @@
-# Guide for Reviewers (10-Minute Audit)
+# Review: results, questions and evidence
 
 ## Ward 1 — Unconditional Results
 1. **Pure-`Init` Lean 4 Kernel (`12` build jobs, `< 3s`, zero Mathlib, zero `sorry`, `warningAsError = true`):**
@@ -16,3 +16,11 @@
    `Theorem 1(b)` (`integral_trace_obstruction` in Lean 4, `H4`) exhibits explicitly how finite-flat trace descent $T = N^{-1} q_*$ forms an exact implicit locality lens over $\mathbb{Q}$ while failing over $\mathbb{Z}$ for every degree $N \ge 2$, matching the Atiyah–Hirzebruch and Kollár integral counterexamples.
 3. **Why is `Proposition 3(a)` (`G = [[3,1],[1,3]]`) non-circular?**
    Both $z_1 = h^2$ and $z_2 = [P]$ are constructed explicitly as actual algebraic cycles in $\mathrm{CH}^2(X)_{\mathbb{Q}}$ independently of the Hodge conjecture, and the Fermat tangent calculation (`Prop. 3(b)`) proves the incidence family dominates a divisor in the smooth cubic parameter space.
+
+## Errata
+
+None logged on initial release (2026-12-14).
+
+## Outside reports
+
+External counterexamples and audit notes are tracked here and via [the issue templates](https://github.com/TheCosmicPattern/hodge/issues/new/choose). None logged yet.

@@ -4,7 +4,7 @@
 
 The investigation develops dual algebraic frames, normalized trace on finite-flat covers, and bounded-degree relative cycle witnesses, alongside explicit cubic, K3 and exterior-algebra examples. A finite-flat trace also has an [exact integral obstruction](SCENE.md#retain-the-integral-trace-obstruction-instead-of-dividing-it-away); in the finite-free downstairs scene its entire group is discernible from [modular image counts](SCENE.md#discern-the-trace-obstruction-through-modular-image-counts). The general rational Hodge conjecture remains open; a cohomological projector is not by itself an algebraic cycle.
 
-[Work a small example](examples/worked_run.py) · [Paper](arxiv_submission/Hodge_Residual.tex) · [Review and verification](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
+[Work a small example](examples/worked_run.py) · [Paper](arxiv_submission/Hodge_Residual.tex) · [Review, corrections and reports](FOR_REVIEWERS.md) · [Open statements](OPEN_STATEMENTS.md)
 
 Verify: `./verify_all.sh` (Lean 4, exact rational and exterior-algebra checks, manifest, PDF and theorem ledger).
 
