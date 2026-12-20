@@ -199,8 +199,29 @@ def check_h3_weil_classes_exact_exterior():
         rhs = lin_comb([(ONE, B_div(j, k)), (MI, C_div(j, k))])
         assert lhs == rhs, f"H3 divisor identity failed at ({j},{k})"
 
-    # Top +i eigenspace 4-form Omega = dz1 ^ dz2 ^ dzb3 ^ dzb4:
+    # For z -> s*i*z the pullback sends dx to -s*dy and dy to s*dx.
+    basis_images = []
+    for j, s in enumerate((1, 1, -1, -1), start=1):
+        basis_images.extend((lin_comb([((-s, 0), dy(j))]), lin_comb([((s, 0), dx(j))])))
+
+    def pullback(form):
+        terms = []
+        for mask, coefficient in form.items():
+            image = {0: ONE}
+            for axis, basis_image in enumerate(basis_images):
+                if mask & (1 << axis):
+                    image = wedge(image, basis_image)
+            terms.append((coefficient, image))
+        return lin_comb(terms)
+
+    # The eigenvalue +i belongs to each one-form. Their product has eigenvalue i^4 = 1.
+    for factor in (dz[1], dz[2], dzb[3], dzb[4]):
+        assert pullback(factor) == lin_comb([(I, factor)])
     Omega = wedge(wedge(dz[1], dz[2]), wedge(dzb[3], dzb[4]))
+    assert pullback(Omega) == Omega
+    # Conjugating just the last factor changes the sign of the pullback.
+    changed = wedge(wedge(dz[1], dz[2]), wedge(dzb[3], dz[4]))
+    assert changed and pullback(changed) == lin_comb([(MONE, changed)])
     # Notice commuting dzb3 past dz2 gives a minus sign:
     # Omega = -(dz1 ^ dzb3) ^ (dz2 ^ dzb4) = -(B13 - i C13) ^ (B24 - i C24)
     #       = (C13^C24 - B13^B24) + i (B13^C24 + C13^B24)!!
@@ -211,7 +232,8 @@ def check_h3_weil_classes_exact_exterior():
     # Failing twin: dropping the permutation sign (forgetting to commute dzb3 past dz2) fails!
     wrong_sign = lin_comb([(MONE, re_cycle), (MI, im_cycle)])
     assert wrong_sign != Omega
-    return "H3 PASS: exact Lambda^4(Z^8) Weil classes Re(Omega)=C13^C24-B13^B24, Im(Omega)=B13^C24+C13^B24"
+    return ("H3 PASS: pullback fixes Omega; conjugating its last factor changes the sign. "
+            "Re(Omega)=C13^C24-B13^B24, Im(Omega)=B13^C24+C13^B24")
 
 
 def check_h4_trace_lens_and_k3():
