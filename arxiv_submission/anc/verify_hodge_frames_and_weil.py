@@ -135,12 +135,21 @@ def check_h2_fermat_tangent_rank9():
     # Check u1*u2*u3 = (1,1,1) row is identically zero (unique missing monomial!):
     row_111 = mat[idx[(1, 1, 1)]]
     assert all(x == 0 for x in row_111)
-    # Check appending u1*u2*u3 raises rank to 10 (failing twin: obstructed deformation!):
-    mat_aug = [mat[r] + [Fraction(1 if r == idx[(1, 1, 1)] else 0)] for r in range(10)]
-    assert rat_rank(mat_aug) == 10
+    # On the plane, u1²u2 is nonzero but the first linear form can cancel it.
+    movable = (0, 0, 1)
+    assert on_plane([(1, movable)]) == {movable: 1}
+    direction = [Fraction(m == (2, 1, 0)) for m in monomials]
+    assert all(value - row[1] / 3 == 0 for row, value in zip(mat, direction))
+    # Add u1u2u3 to the same direction. It survives every plane motion.
+    obstructed = [v + int(m == (1, 1, 1)) for v, m in zip(direction, monomials)]
+    movable_rank = rat_rank([row + [v] for row, v in zip(mat, direction)])
+    mixed_rank = rat_rank([row + [v] for row, v in zip(mat, obstructed)])
+    pure_rank = rat_rank([row + [w - v] for row, w, v in zip(mat, obstructed, direction)])
+    assert movable_rank == rk and mixed_rank == pure_rank == len(monomials)
     return ("H2 PASS: the marked plane lies on the Fermat cubic; the two pencil "
-            "directions restrict to 0 and u1*u2*u3. The tangent map has rank 9 "
-            "and adjoining the latter monomial raises the rank to 10.")
+            f"directions restrict to 0 and u1*u2*u3. The tangent map has rank {rk}. "
+            f"Adjoining u1²u2 keeps rank {movable_rank}; adjoining u1*u2*u3 alone "
+            f"or together with u1²u2 raises it to {mixed_rank}.")
 
 
 def check_h3_weil_classes_exact_exterior():

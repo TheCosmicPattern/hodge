@@ -107,8 +107,9 @@ theorem three_sheet_integral_trace (x y z : Int) :
   · intro ⟨b, h⟩
     exact ⟨b, by omega⟩
 
-/-- Fermat cubic plane tangent-map codimension (`10` plane cubics minus `9` image monomials = `1`
-obstructed monomial `u_1 u_2 u_3`) and 4096-section Hamming obstruction (`2^12 = 4096`). -/
+/-- Numerical identities used in the Fermat examples. H2 constructs the tangent
+matrix and identifies the missing monomial; the equality of dimensions alone
+leaves its identity undetermined. The second equality counts binary words. -/
 theorem fermat_codim_and_hamming_sections :
     (10 - 9 : Nat) = 1 ∧ (2 ^ 12 : Nat) = 4096 := by
   decide
