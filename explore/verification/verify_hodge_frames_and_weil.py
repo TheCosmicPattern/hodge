@@ -28,6 +28,7 @@ if not __debug__:
 
 
 from fractions import Fraction
+from math import isqrt
 import sys
 
 
@@ -73,9 +74,26 @@ def check_h1_cubic_fourfold_frame():
     Gswapped = [sum(row[j] * swapped[j] for j in range(2)) for row in G]
     assert sum(x * y for x, y in zip(swapped, Gswapped)) == self_int
     assert Gswapped[0] == 8
-    return (f"H1 PASS: determinant {det}; exchanging the class coordinates "
-            f"keeps the square {self_int} and changes the hyperplane pairing "
-            f"from {pair_h2} to {Gswapped[0]}.")
+
+    def compatible_classes(degree, square):
+        quotient, remainder = divmod(3 * square - degree**2, 8)
+        if remainder or quotient < 0:
+            return set()
+        root = isqrt(quotient)
+        if root**2 != quotient:
+            return set()
+        return {((degree-y)//3, y) for y in {root, -root} if (degree-y) % 3 == 0}
+
+    alternatives = compatible_classes(0, 24)
+    assert alternatives == {(-1, 3), (1, -3)}
+    assert {G[1][0]*x + G[1][1]*y for x,y in alternatives} == {-8, 8}
+    assert compatible_classes(8, 24) == {(3, -1)}
+    assert compatible_classes(3, 3) == {(1, 0)}
+    for degree, square in ((1, 0), (1, 1), (0, 8)):
+        assert not compatible_classes(degree, square)
+    return (f"H1 PASS: square {self_int}, hyperplane degree {pair_h2}: two classes, "
+            f"distinguished by plane pairings +8 and -8. At degree {Gswapped[0]} "
+            "the same square admits only 3h² - [P] in this integral span.")
 
 
 def check_h2_fermat_tangent_rank9():

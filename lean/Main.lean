@@ -9,6 +9,10 @@ def main : IO Unit := do
   let g : HodgeKernel.Mat2 := ⟨3, 1, 1, 3⟩
   let original := planeReadings g (-1) 3
   let exchanged := planeReadings g 3 (-1)
-  if original != (0, 24) || exchanged != (8, 24) then
-    throw <| IO.userError s!"Unexpected intersection readings: {original}, {exchanged}"
-  IO.println s!"(hyperplane pairing, self-intersection): 3[P] - h² gives {original}; 3h² - [P] gives {exchanged}."
+  let opposite := planeReadings g 1 (-3)
+  let planePairing := fun (x y : Int) => g.c*x + g.d*y
+  if original != (0, 24) || exchanged != (8, 24) || opposite != original ||
+      (planePairing (-1) 3, planePairing 1 (-3)) != (8, -8) then
+    throw <| IO.userError s!"Unexpected intersection readings: {original}, {exchanged}, {opposite}"
+  IO.println s!"3[P] - h² has (degree, square) {original}; exchanging coefficients gives {exchanged}."
+  IO.println "Reversing the sign preserves (0, 24). Pairing with the plane distinguishes +8 from -8."
