@@ -80,12 +80,21 @@ theorem normalized_trace_lens_split
   · rw [hSub, hScale, hProj]
     omega
 
-/-- Integral descent obstruction (Atiyah--Hirzebruch / Kollar twin):
-for any cover of degree `N >= 2`, `qLower (qStar 1) = N != 1`, so rational
-division `1/N` cannot be performed inside `Int` without extra divisibility. -/
+/-- The degree factor on the scalar 1. Divisibility of the pushforward
+of a particular upstairs class is a separate question. -/
 theorem integral_trace_obstruction (N : Int) (hN : 2 ≤ N) :
     N * 1 ≠ 1 := by
   omega
+
+/-- An integral diagonal subtraction leaves zero trace precisely when
+the sum on the three sheets is divisible by three. -/
+theorem three_sheet_integral_trace (x y z : Int) :
+    (∃ b : Int, (x - b) + (y - b) + (z - b) = 0) ↔ 3 ∣ x + y + z := by
+  constructor
+  · intro ⟨b, h⟩
+    exact ⟨b, by omega⟩
+  · intro ⟨b, h⟩
+    exact ⟨b, by omega⟩
 
 /-- Fermat cubic plane tangent-map codimension (`10` plane cubics minus `9` image monomials = `1`
 obstructed monomial `u_1 u_2 u_3`) and 4096-section Hamming obstruction (`2^12 = 4096`). -/
