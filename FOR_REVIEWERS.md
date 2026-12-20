@@ -12,6 +12,8 @@
    - `H4`: on the same three sheets, $(2,1,0)$ has integral mean 1 and $(1,0,0)$ has mean $1/3$. Both residuals sum to zero. Only the first decomposition is integral. Lean's `three_sheet_integral_trace` proves the divisibility criterion for every integer triple.
    - For the K3 diagonal in part (c) of `prop:h_cubic_k3`, try the same primitive projection in another basis. In $(h,h+e,f)$, with $h^2=2$ and $e,f$ perpendicular to $h$, the class $h+e$ already has first coordinate zero. It still pairs to 2 with $h$. Subtracting its component along $h$ leaves $e$, whose coordinates in this basis are $(-1,1,0)$.
 
+   - `H5` evaluates the cup product on the same fourteen oriented torus triangles with two choices of integral cocycles. The coordinate displacements give determinant 49. Cocycles with unit periods on the two generating loops give determinant 1. On the wedge, both circle cocycles vanish on the sphere and the pairing has rank zero. The difference in rank survives the choice of basis.
+
 ## Questions about the proofs
 
 1. **Does this claim to solve the Hodge conjecture in codimension $p \ge 2$?**

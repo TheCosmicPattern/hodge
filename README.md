@@ -18,7 +18,7 @@ Verify: `./verify_all.sh` (Lean 4, exact rational and exterior-algebra checks, m
 4. **Explicit divisor-intersection Weil classes on $E^4$ (`Proposition 4`):** Exact integer exterior-algebra verification in $\bigwedge^4 \mathbb{Z}^8$ showing $\operatorname{Re}(\Omega) = C_{13}C_{24} - B_{13}B_{24}$ and $\operatorname{Im}(\Omega) = B_{13}C_{24} + C_{13}B_{24}$.
 
 ```bash
-python3 -B examples/worked_run.py    # < 0.1s concrete tour
+python3 -B examples/worked_run.py    # five exact examples, H1 through H5
 ./verify_all.sh                      # full 5-stage verification gate
 ```
 

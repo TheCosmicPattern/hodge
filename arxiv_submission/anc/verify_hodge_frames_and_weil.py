@@ -327,6 +327,20 @@ def check_h5_griffiths_jacobian_and_cup_separation():
     product = cup_matrix(torus, lattice_edge)
     assert product == [[0, -7], [7, 0]]
     assert cup_matrix([face[::-1] for face in torus], lattice_edge) == [[0, 7], [-7, 0]]
+    # Coordinates dual to the lattice periods (7,0) and (-2,1).
+    # Subtracting the vertex-label difference makes the first cochain
+    # integral on each edge and contributes zero around every loop.
+    def integral_basis(a, b):
+        dx, dy = lattice_edge(a, b)
+        turns, remainder = divmod(dx + 2 * dy - (b - a), 7)
+        assert remainder == 0
+        return turns, dy
+
+    for loop, period in [((0, 1, 2, 3, 4, 5, 6, 0), (1, 0)),
+                         ((0, 2, 1, 0), (0, 1))]:
+        increments = [integral_basis(a, b) for a, b in zip(loop, loop[1:])]
+        assert tuple(map(sum, zip(*increments))) == period
+    assert cup_matrix(torus, integral_basis) == [[0, -1], [1, 0]]
     # Attach two circles at vertex 0 of a tetrahedral sphere. Each circle
     # cocycle has unit period and vanishes on every edge of the sphere.
     sphere = [(1, 2, 3), (0, 3, 2), (0, 1, 3), (0, 2, 1)]
@@ -348,7 +362,8 @@ def check_h5_griffiths_jacobian_and_cup_separation():
     assert (det_torus, det_wedge) == (49, 0)
     return (f"H5 PASS: Jacobian-ring multiplication ranks: K3(1/1), Cubic4(1/1), "
             f"Quartic4 90-dim moduli codims=({rk_q4_6}, {rk_q4_8}, {rk_q4_15})/21; "
-            f"Cup(T^2) det={det_torus} vs wedge det={det_wedge}")
+            f"torus pairing determinant {det_torus} on lattice displacements, "
+            f"1 in an integral basis; wedge determinant {det_wedge}")
 
 
 def main() -> int:

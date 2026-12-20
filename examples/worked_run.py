@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""worked_run.py -- <0.1s concrete tour of Hodge dual frames, Fermat rank-9 tangent, and Weil classes."""
+"""Run the paper's exact examples of algebraic classes, deformations and cup products."""
 
 if not __debug__:
     raise SystemExit("Refuse optimized Python: all checks must remain active.")
@@ -17,6 +17,7 @@ def main() -> None:
     print("2.", v.check_h2_fermat_tangent_rank9())
     print("3.", v.check_h3_weil_classes_exact_exterior())
     print("4.", v.check_h4_trace_lens_and_k3())
+    print("5.", v.check_h5_griffiths_jacobian_and_cup_separation())
     print("WORKED RUN PASSED.")
 
 
