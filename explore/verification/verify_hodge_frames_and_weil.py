@@ -72,6 +72,23 @@ def check_h1_cubic_fourfold_frame():
 
 def check_h2_fermat_tangent_rank9():
     """H2: Exact 10x9 Fermat-plane tangent map has rank 9 and unique missing monomial u1*u2*u3."""
+    # Coordinates 0,1,2 denote u; 3,4,5 denote v. On the marked
+    # plane v=-u, combine every term with the same restricted monomial.
+    def on_plane(terms):
+        coefficients = {}
+        for coefficient, variables in terms:
+            monomial = tuple(sorted(i % 3 for i in variables))
+            sign = (-1) ** sum(i >= 3 for i in variables)
+            coefficients[monomial] = coefficients.get(monomial, 0) + sign * coefficient
+        return {key: value for key, value in coefficients.items() if value}
+
+    fermat = [(1, (i, i, i)) for i in range(6)]
+    cubic = (0, 1, 2)
+    assert on_plane(fermat) == {}
+    # These are the coefficients of t in two cubic pencils. The
+    # identities hold at every t, including their common Fermat fiber.
+    assert on_plane([(1, cubic), (1, (3, 1, 2))]) == {}
+    assert on_plane([(1, cubic)]) == {cubic: 1}
     # All 10 cubic monomials in (u1, u2, u3) indexed by exponent triples (a,b,c), a+b+c=3:
     monomials = [(a, b, 3 - a - b) for a in range(4) for b in range(4 - a)]
     assert len(monomials) == 10
@@ -95,7 +112,9 @@ def check_h2_fermat_tangent_rank9():
     # Check appending u1*u2*u3 raises rank to 10 (failing twin: obstructed deformation!):
     mat_aug = [mat[r] + [Fraction(1 if r == idx[(1, 1, 1)] else 0)] for r in range(10)]
     assert rat_rank(mat_aug) == 10
-    return "H2 PASS: Fermat cubic plane tangent map 10x9 has exact rank 9, unique missing monomial u1*u2*u3"
+    return ("H2 PASS: the marked plane lies on the Fermat cubic; the two pencil "
+            "directions restrict to 0 and u1*u2*u3. The tangent map has rank 9 "
+            "and adjoining the latter monomial raises the rank to 10.")
 
 
 def check_h3_weil_classes_exact_exterior():

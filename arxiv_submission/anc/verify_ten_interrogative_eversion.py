@@ -150,6 +150,19 @@ def main() -> int:
     sv_mix = (norm_mix - Q_mix) / 2
     assert sv_mix == 4 and Q_mix + 2 * sv_mix == norm_mix
 
+    # An even nonzero offset escapes the sign test. Symbolic exponents
+    # of the cyclic average hit zero modulo p+1 only at j=0.
+    for p in range(1, 9):
+        for j in range(-p,p+1):
+            assert (j % (p+1) == 0) == (j == 0)
+    assert (2 % 2 == 0) and (2 % 3 != 0)
+    # Intersection numbers on (P^1)^4. Disjoint masks multiply to the top.
+    def pair(u,v):
+        return sum((a & b) == 0 and (a | b) == 15 for a in u for b in v)
+    Z, gamma, dual = [5,10], [3], [12]
+    assert (pair(Z,Z),pair(Z,gamma),pair(gamma,gamma)) == (2,0,0)
+    assert (pair(dual,Z),pair(dual,gamma)) == (0,1)
+
     # 2. Law 4 (2.7d) Exact Rational Cycle-Span Schur Eversion on Cubic Fourfold <H^2, P>
     G = [[Fraction(3), Fraction(1)], [Fraction(1), Fraction(3)]]
     det_G = G[0][0] * G[1][1] - G[0][1] * G[1][0]

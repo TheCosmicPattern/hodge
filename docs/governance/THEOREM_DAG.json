@@ -10,38 +10,63 @@
     "thm:h_dominance": {
       "name": "Bounded signed-cycle dominance, field-generic lift, and Lefschetz (1,1)",
       "standing": "unconditional",
-      "deps": ["thm:h_frame_trace"]
+      "deps": [
+        "thm:h_frame_trace"
+      ]
     },
     "prop:h_cubic_k3": {
       "name": "Cubic-fourfold plane lattice, Fermat rank-9 tangent map, and K3 diagonal",
       "standing": "unconditional",
-      "deps": ["thm:h_frame_trace"]
+      "deps": [
+        "thm:h_frame_trace"
+      ]
     },
     "prop:h_weil": {
       "name": "Explicit divisor-intersection Weil classes on E^4",
       "standing": "unconditional",
-      "deps": ["thm:h_frame_trace"]
+      "deps": [
+        "thm:h_frame_trace"
+      ]
     },
     "thm:h_griffiths_dissolution": {
       "name": "Griffiths Jacobian-ring curvature dissolution and simplicial cup separation",
       "standing": "unconditional",
-      "deps": ["thm:h_dominance", "prop:h_cubic_k3"]
+      "deps": [
+        "thm:h_dominance",
+        "prop:h_cubic_k3"
+      ]
     },
     "thm:h_ten_interrogative_eversion": {
-      "name": "Weil-involution Hodge-Riemann packing, cycle-span Schur eversion, and all-141 Fermat quartic codimension law",
+      "name": "Weil-involution Hodge-Riemann packing, cyclic type projection and definite cycle-span test, and all-141 Fermat quartic codimension law",
       "standing": "unconditional",
-      "deps": ["prop:h_cubic_k3", "thm:h_griffiths_dissolution"]
+      "deps": [
+        "prop:h_cubic_k3",
+        "thm:h_griffiths_dissolution"
+      ]
     },
     "thm:h_fermat_all_dim_codim_law": {
       "name": "Universal all-dimension, all-degree Fermat complementary-box Noether-Lefschetz codimension law",
       "standing": "unconditional",
-      "deps": ["thm:h_griffiths_dissolution", "thm:h_ten_interrogative_eversion"]
+      "deps": [
+        "thm:h_griffiths_dissolution",
+        "thm:h_ten_interrogative_eversion"
+      ]
     }
   },
   "open": {
     "open:hodge_endpoint": {
-      "statement": "Universal bounded-degree / field-generic signed Chow witnesses (H-R4) for arbitrary horizontal rational Hodge sections in codimension p >= 2.",
-      "deps": ["thm:h_frame_trace", "thm:h_dominance", "prop:h_cubic_k3", "prop:h_weil", "thm:h_griffiths_dissolution", "thm:h_ten_interrogative_eversion", "thm:h_fermat_all_dim_codim_law"]
+      "statement": "For every smooth projective complex variety and every horizontal rational Hodge section of codimension at least two on an irreducible Hodge-locus family, produce actual signed algebraic cycle witnesses.",
+      "deps": [
+        "thm:h_frame_trace",
+        "thm:h_dominance",
+        "prop:h_cubic_k3",
+        "prop:h_weil",
+        "thm:h_griffiths_dissolution",
+        "thm:h_ten_interrogative_eversion",
+        "thm:h_fermat_all_dim_codim_law"
+      ],
+      "target": "For $\\pi:\\mathcal X\\to S$ and a rational $(p,p)$-section $\\alpha$, require uniform degree and denominator bounds on a Zariski-dense subset, or witnesses on a very general or field-generic fiber.",
+      "consequence": "The witnesses must yield a proper dominating relative Chow cycle and specialize to the prescribed class on the original variety."
     }
   }
 }

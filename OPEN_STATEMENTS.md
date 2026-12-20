@@ -2,5 +2,10 @@
 
 ## Open Target (`open:hodge_endpoint`)
 
-- **Statement:** For every smooth projective complex variety $X$, codimension $p \ge 2$, and horizontal rational $(p,p)$-section $\alpha$ on an irreducible Hodge-locus family $\pi : \mathcal{X} \to S$, construct actual signed algebraic cycle witnesses of bounded degree and denominator on a Zariski-dense subset (or on a field-generic / very general fiber), supplying the proper dominating relative Chow cycle required by `Theorem 2` and `Theorem 1(b)`.
-- **Current standing:** **Open.**
+For every smooth projective complex variety and every horizontal rational Hodge section of codimension at least two on an irreducible Hodge-locus family, produce actual signed algebraic cycle witnesses.
+
+For $\pi:\mathcal X\to S$ and a rational $(p,p)$-section $\alpha$, require uniform degree and denominator bounds on a Zariski-dense subset, or witnesses on a very general or field-generic fiber.
+
+The witnesses must yield a proper dominating relative Chow cycle and specialize to the prescribed class on the original variety.
+
+**Current standing** — Open.

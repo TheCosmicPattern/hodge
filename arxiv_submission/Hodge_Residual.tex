@@ -20,12 +20,35 @@
 \date{2026-12-14}
 \begin{document}
 \begin{abstract}
-We establish four unconditional geometric and algebraic results structuring the rational Hodge conjecture via the residual implicit-lens calculus. First, for any dual pair of algebraic cycle frames $(Z_i,W_i)$ with invertible intersection matrix $G_{ij}=\int_X\cl(Z_j)\cup\cl(W_i)$, the algebraic correspondence $P_Z=\sum_{i,j}(G^{-1})_{ji}[W_i\times Z_j]$ is an exact idempotent on $\operatorname{span}(\cl(Z_i))$, and on any degree-$N$ finite-flat cover $q:C\to S$ the rational trace $T=N^{-1}q_*$ defines an implicit locality lens $P_s=q^*T$, $Q_s=I-q^*T$ ($P_s+Q_s=I$) returning vanishing upstairs residuals identically downstairs over $\Q$ while failing over $\Z$ at primes dividing~$N$. Second, a bounded-degree signed-cycle test on a smooth projective family $\pi:\mathcal X\to S$ yields a proper dominating relative Chow component from either Zariski-dense bounded witnesses or a single field-generic realizing fiber, immediately recovering relative Lefschetz~$(1,1)$ divisors and distinguishing countable fiberwise density from uniform dominance. Third, on cubic fourfolds with a marked plane we compute $G=\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)$ ($\det=8$), isolate the hyperplane-invisible algebraic class $3[P]-h^2$ of square~$24$, and prove via the rank-$9$ Fermat tangent map (unique cokernel monomial $u_1u_2u_3$) that the plane incidence projects generically finitely onto a divisor. Fourth, we give exact integer exterior-algebra divisor-intersection representatives for both rational Weil classes on $E^4$ alongside the K3 primitive diagonal projector. Universal relative Chow effectivity for arbitrary horizontal Hodge sections remains open.
+On a cubic fourfold containing a plane $P$, the algebraic class
+$3[P]-h^2$ pairs to zero with the hyperplane square $h^2$ but has
+self-intersection $24$. We exhibit the two effective cycles in this
+difference. At the Fermat cubic, the plane incidence has tangent rank
+nine and projects generically finitely onto a divisor in the space of cubics.
+More generally, an invertible intersection matrix of algebraic cycles
+defines a projector onto their span. On a finite-flat cover of degree $N$,
+normalized trace descends a realizing cycle over $\Q$; the integral
+obstruction depends on divisibility of its pushforward by $N$.
+In a smooth projective family, signed witnesses of uniformly bounded
+degree and denominator on a dense subset give a dominating relative
+Chow component. We also treat a field-generic witness, relative
+Lefschetz $(1,1)$ divisors, the K3 primitive diagonal, and explicit
+divisor intersections for both rational Weil classes on $E^4$. Construction
+of the requisite witnesses for arbitrary horizontal rational Hodge
+sections in higher codimension remains open.
 \end{abstract}
 \maketitle
 
 \section*{What this note proves, and what remains open}
-Cattani--Deligne--Kaplan \cite{CDK} proves that Hodge loci are algebraic, while Lefschetz~$(1,1)$ settles codimension $p=1$. Beyond $p=1$, abstract cohomological projectors, finite incidence charts (blocked by the $4096$-section Hamming obstruction), and integral $\Z$-coefficient formulations (refuted by Atiyah--Hirzebruch \cite{AH} and Koll\'ar) all fail to supply rational Chow preimages. This note proves four unconditional structural results verified in pure-\texttt{Init} Lean~4 and exact rational exterior algebra, and isolates universal relative Chow effectivity cleanly as the open frontier (Section~\ref{sec:open}).
+Cattani--Deligne--Kaplan \cite{CDK} establishes algebraicity of Hodge loci.
+Lefschetz $(1,1)$ supplies rational divisor classes in codimension one.
+The higher-codimension question asks for an algebraic cycle on the fiber
+with the prescribed class. The geometric arguments below use properness
+of the relative Chow spaces and explicit cycles. Lean verifies the listed
+algebraic identities, and the companion programs compute the finite
+matrix and exterior-algebra examples. Section~\ref{sec:open} states the
+outstanding existence problem. The integral counterexamples of
+Atiyah--Hirzebruch \cite{AH} and Koll\'ar concern integral coefficients.
 
 \section{Dual algebraic frame projectors and the normalized-trace lens}
 
@@ -41,7 +64,7 @@ satisfies $P_Z^*(\cl(Z_k))=\cl(Z_k)$ for all $k$, vanishes on $\operatorname{spa
 \[
  r \;=\; q^*(Tr)+\delta, \qquad T\delta=0.
 \]
-Hence $r=0$ upstairs returns $\cl(T(Z))=\alpha$ downstairs over $\Q$ with no further rational descent hypothesis, whereas over $\Z$ for $N\ge2$, $q_*q^*(1)=N\ne1$ blocks integral division.
+Hence $r=0$ upstairs gives $\cl(T(Z))=\alpha$ downstairs over $\Q$. For an integral downstairs group $B$, an upstairs class $a$ admits a decomposition $a=q^*b+\delta$ with $q_*\delta=0$ exactly when $q_*a\in NB$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -56,7 +79,7 @@ the pairing with $\cl(W_i)$ vanishes on $\operatorname{span}(\cl(W_i))^\perp$, g
 \end{proof}
 
 \begin{inwords}
-Once independent algebraic dual cycles exist, an exact algebraic projector can be assembled directly from their inverse intersection matrix; and once a realizing cycle exists on a finite-flat cover, dividing its pushforward by the degree brings it downstairs with zero ambiguity over $\Q$---explaining precisely why rational coefficients are essential and why integral Hodge fails.
+The projector uses cycles already constructed on $X$. A realizing cycle on a finite-flat cover supplies a rational witness downstairs by pushforward and division by its degree. Over the integers, applying $q_*$ to the proposed decomposition gives the divisibility condition above. Conversely, if $q_*a=Nb$, then $a-q^*b$ has zero pushforward. The obstruction therefore depends on the particular pushforward class.
 \end{inwords}
 
 \section{Bounded signed-cycle dominance and field-generic native lift}
@@ -74,6 +97,19 @@ Let $\pi:\mathcal X\to S$ be a smooth projective family over a smooth irreducibl
 \end{proof}
 
 \section{Explicit frames: cubic fourfolds, K3 diagonals, and Weil fourfolds}
+
+\paragraph{Where the witnesses come from.}
+Write $v_i=y_i-u_i$ and $F=\sum_i(u_i^3+v_i^3)$. On the plane
+$P$ given by $v_i=-u_i$, every term cancels with its partner.
+The cubics $F+t(u_1+v_1)u_2u_3$ contain this same plane at every
+parameter. On their smooth locus, $3P$ and a proper section by two
+general hyperplanes are effective cycles of degree three each.
+Their difference realizes $3[P]-h^2$ with denominator one.
+In contrast, $F+tu_1u_2u_3$ restricts on $P$ to $tu_1u_2u_3$.
+Only its central fiber contains this particular plane. Part (b)
+tests whether the plane can move with that deformation to first order.
+The obstruction concerns this marked plane; other cycles require
+their own witnesses.
 
 % \uses{thm:h_frame_trace}
 \begin{proposition}[Cubic-fourfold plane frame, Fermat tangent map, and K3 diagonal; Unconditional]\label{prop:h_cubic_k3}\mbox{}
@@ -107,7 +143,7 @@ On a single static fiber, distinct primitive $(p,p)$-classes share identical Hod
 \begin{enumerate}
 \item[(a)] For a smooth Fermat hypersurface $F=\sum_{i=0}^{n+1}x_i^d=0$ of even dimension $n=2p$ with Jacobian ring $R(F)=\Q[x_0,\dots,x_{n+1}]/(x_0^{d-1},\dots,x_{n+1}^{d-1})$, the infinitesimal Noether--Lefschetz codimension of $\alpha\in H^{p,p}_{\mathrm{prim}}(X)\cong R(F)_{(p+1)d-n-2}$ equals the exact $\Q$-rank of multiplication $v\mapsto v\cdot\alpha:R(F)_d\to R(F)_{(p+2)d-n-2}$:
 \begin{itemize}
-\item Fermat quartic K3 ($n=2,d=4$): $\dim H^1(T)=19$, $\dim H^{0,2}=1$, codimension $=1$;
+\item Fermat quartic K3 ($n=2,d=4$): $\dim R(F)_4=19$ (polarized deformations), $\dim H^{0,2}=1$, codimension $=1$;
 \item Fermat cubic fourfold ($n=4,d=3$): $\dim H^1(T)=20$, $\dim H^{1,3}=1$, codimension $=1$ (Hassett divisors);
 \item Fermat quartic fourfold ($n=4,d=4$): $\dim H^1(T)=90$, $\dim H^{1,3}=21$, separating the primitive $(2,2)$ monomials $x_0^2x_1^2x_2^2$, $x_0^2x_1^2x_2x_3$, and $x_0x_1x_2x_3x_4x_5$ into exact Noether--Lefschetz codimensions $6$, $8$, and $15$ respectively.
 \end{itemize}
@@ -119,24 +155,24 @@ On a single static fiber, distinct primitive $(p,p)$-classes share identical Hod
 \end{proof}
 
 \begin{inwords}
-Reading a single variety statically hides how rigid or mobile a Hodge class is. Letting all $90$ moduli variables of a quartic fourfold vary and asking which deformations keep the class of type $(2,2)$ immediately sorts static look-alikes into codimension-$6$, codimension-$8$, and codimension-$15$ loci by pure rational linear algebra.
+Reading a single variety statically hides how rigid or mobile a Hodge class is. Letting all $90$ moduli variables of a quartic fourfold vary and asking which deformations keep the class of type $(2,2)$ immediately sorts static look-alikes by the ranks $6$, $8$, and $15$ of their infinitesimal conditions by pure rational linear algebra.
 \end{inwords}
 
 \section{Weil-involution packing, Schur eversion, and the universal Fermat complementary-box law}
-Rather than probing isolated monomials or single fibers, we evert the Hodge--Riemann form through its Weil involution $V=(-1)^p C$, compute exact rational cycle-span Schur distances \cite{Schur}, and extract conservation laws and minimal packings \cite{Reiter} across Griffiths Jacobian rings \cite{Griffiths,Shioda}. Following typological studies of minimal-packing interrogative systems \cite{Haspelmath,Cysouw,Idiatov}---which show empirically that natural-language inquiry paradigms compress distinctions via dualities and relational offsets rather than uncoupled atomic lists---each of the ten role maps below is bound faithfully to its Jacobian-ring datum, and every algebraic theorem follows strictly from the maps, conservation laws, and complementary-box generating functions.
+Rather than probing isolated monomials or single fibers, we evert the Hodge--Riemann form through its Weil involution $V=C$, compute exact rational cycle-span Schur distances \cite{Schur}, and extract conservation laws and minimal packings \cite{Reiter} across Griffiths Jacobian rings \cite{Griffiths,Shioda}. Following typological studies of minimal-packing interrogative systems \cite{Haspelmath,Cysouw,Idiatov}---which show empirically that natural-language inquiry paradigms compress distinctions via dualities and relational offsets rather than uncoupled atomic lists---each of the ten role maps below is bound faithfully to its Jacobian-ring datum, and every algebraic theorem follows strictly from the maps, conservation laws, and complementary-box generating functions.
 
 % \uses{prop:h_cubic_k3,thm:h_griffiths_dissolution}
 \begin{theorem}[Weil-involution packing, cycle-span Schur eversion, and complete Fermat quartic codimension law; Unconditional]\label{thm:h_ten_interrogative_eversion}
 \mbox{}
 \begin{enumerate}
-\item[(a)] \emph{Weil-involution Hodge--Riemann packing identity:} On primitive middle cohomology $H^{2p}_{\mathrm{prim}}(X,\mathbb R)$ with Weil involution $V=(-1)^p C$, positive-definite Hodge metric $\langle\alpha,\beta\rangle_H=Q(\alpha,V\beta)$, and packing projectors $P_\pm=\tfrac12(I\pm V)$, every class $\alpha$ obeys
+\item[(a)] \emph{Weil-involution Hodge--Riemann packing identity:} On primitive middle cohomology $H^{2p}_{\mathrm{prim}}(X,\mathbb R)$ with $C$ the Weil operator, $V=C$, $Q(\alpha,\beta)=(-1)^p\int_X\alpha\cup\beta$ and positive-definite Hodge metric $\langle\alpha,\beta\rangle_H=Q(\alpha,V\beta)$, and packing projectors $P_\pm=\tfrac12(I\pm V)$, every class $\alpha$ obeys
 \[
  Q(\alpha,\alpha)\;=\;\|\alpha\|_H^2-2\mathcal S_V(\alpha),
  \qquad \mathcal S_V(\alpha)\;:=\;\|P_-\alpha\|_H^2\;=\;\frac{\|\alpha\|_H^2-Q(\alpha,\alpha)}{2}\;\ge\;0,
 \]
-vanishing on pure $(p,p)$ classes and strictly positive on $(p\pm1,p\mp1)$ defects.
-\item[(b)] \emph{Cycle-span rational Schur eversion:} For algebraic cycles $Z_1,\dots,Z_k$ with intersection Gram $G_{ij}=\langle[Z_i],[Z_j]\rangle$ and intersection vector $b_i=\langle\gamma,[Z_i]\rangle$, $\gamma\in\operatorname{span}_\Q([Z_i])$ iff $\langle\gamma,\gamma\rangle-b^\top G^{-1}b=0$, with exact rational cycle coordinates $c=G^{-1}b$. On a cubic fourfold with plane $P$, the Schur complement of $h^2$ in $[P]$ is $\operatorname{dist}([P],\Q h^2)^2=3-\tfrac13=\tfrac83$, giving $(3[P]-h^2)^2=9\cdot\tfrac83=24$, while $\gamma=2h^2+5[P]$ satisfies $107-b^\top G^{-1}b=0$.
-\item[(c)] \emph{Complete Fermat quartic fourfold closed-form codimension law:} Across all $141$ basis monomials $\gamma=x_0^{e_0}\cdots x_5^{e_5}\in R(F)_6$ ($0\le e_i\le2$, $\sum e_i=6$) of the Fermat quartic fourfold $F=\sum_{i=0}^5 x_i^4=0$, let $n_0,n_1,n_2$ count exponents $0,1,2$. The exact conservation laws $n_2=n_0$, $4n_2+n_1=\|\gamma\|_2^2$, and $n_2+n_1=|\operatorname{supp}(\gamma)|$ collapse the ten-interrogative scene into five interchangeable size-$1$ target-without-source minimal packings, and every monomial's exact Noether--Lefschetz codimension obeys the closed quadratic formula
+where $\mathcal S_V$ measures odd offsets from $(p,p)$. Indeed $C$ acts by $(-1)^j$ on type $(p+j,p-j)$. If one instead uses $(-1)^p C$ with the unsigned intersection form, the metric is unchanged but for odd $p$ the two eigenspaces switch. For a test of the entire middle type, keep all nonzero offsets. With $m>p$ integral and $U$ acting by $e^{2\pi i j/m}$ on offset $j$, the average $P=m^{-1}\sum_{a=0}^{m-1}U^a$ projects exactly onto type $(p,p)$.
+\item[(b)] \emph{Cycle-span rational Schur eversion:} For a rational class $\gamma$ and independent algebraic cycle classes in a common rational subspace on which the pairing is definite, write $Z_1,\dots,Z_k$ for their cycles with intersection Gram $G_{ij}=\langle[Z_i],[Z_j]\rangle$ and intersection vector $b_i=\langle\gamma,[Z_i]\rangle$. Then $\gamma\in\operatorname{span}_\Q([Z_i])$ iff $\langle\gamma,\gamma\rangle-b^\top G^{-1}b=0$, with exact rational cycle coordinates $c=G^{-1}b$. On a cubic fourfold with plane $P$, the Schur complement of $h^2$ in $[P]$ is $\operatorname{dist}([P],\Q h^2)^2=3-\tfrac13=\tfrac83$, giving $(3[P]-h^2)^2=9\cdot\tfrac83=24$, while $\gamma=2h^2+5[P]$ satisfies $107-b^\top G^{-1}b=0$.
+\item[(c)] \emph{Complete Fermat quartic fourfold closed-form codimension law:} Across all $141$ basis monomials $\gamma=x_0^{e_0}\cdots x_5^{e_5}\in R(F)_6$ ($0\le e_i\le2$, $\sum e_i=6$) of the Fermat quartic fourfold $F=\sum_{i=0}^5 x_i^4=0$, let $n_0,n_1,n_2$ count exponents $0,1,2$. The exact conservation laws $n_2=n_0$, $4n_2+n_1=\|\gamma\|_2^2$, and $n_2+n_1=|\operatorname{supp}(\gamma)|$ collapse the ten-interrogative scene into five interchangeable size-$1$ target-without-source minimal packings, and every monomial's infinitesimal Noether--Lefschetz codimension obeys the closed quadratic formula
 \[
  \operatorname{codim}_{\mathrm{NL}}(\gamma)
  \;=\; n_2+\binom{6-n_2}{2}
@@ -146,7 +182,11 @@ for $n_2\in\{0,1,2,3\}$ across all four $S_6$-orbits (of sizes $1,30,90,20$, tot
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(a) Since $V^*=V$ and $V^2=I$ under $\langle\cdot,\cdot\rangle_H$, $Q(\alpha,\alpha)=\langle\alpha,V\alpha\rangle_H=\|P_+\alpha\|_H^2-\|P_-\alpha\|_H^2=\|\alpha\|_H^2-2\|P_-\alpha\|_H^2$. (b) Orthogonal projection in the intersection pairing yields the Schur residual $\langle\gamma,\gamma\rangle-b^\top G^{-1}b$, evaluated explicitly on $G=\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)$. (c) Direct specialization of Theorem~\ref{thm:h_fermat_all_dim_codim_law} at $(p,d)=(2,4)$, where $n_2+n_1+n_0=6$ and $2n_2+n_1=6$ force $n_0=n_2$ and $[t^2](1+t+t^2)^{n_0}(1+t)^{n_1}=n_2+\binom{6-n_2}{2}=(n_2^2-9n_2+30)/2$.
+(a) The geometric sum defining $P$ kills every nonzero $j$ since $0<|j|\le p<m$. Thus $\|(I-P)\alpha\|_H^2$ detects every off-middle component. This recovers the distinction missed by the involution alone on, for example, the $(4,0)+(0,4)$ component when present. Since $V^*=V$ and $V^2=I$ under $\langle\cdot,\cdot\rangle_H$, $Q(\alpha,\alpha)=\langle\alpha,V\alpha\rangle_H=\|P_+\alpha\|_H^2-\|P_-\alpha\|_H^2=\|\alpha\|_H^2-2\|P_-\alpha\|_H^2$. (b) With invertible $G$, set $r=\gamma-\sum_i(G^{-1}b)_i[Z_i]$. Then $r$ is orthogonal to every listed class. Its square is the Schur residual. Definiteness forces $r=0$ when its square vanishes. In general return $r$ itself and pair against a full dual cohomology basis. This latter test is exact by nondegeneracy.
+
+For example take $X=(\mathbb P^1)^4$ and let $D_i$ be the four point pullbacks. Put $Z=D_1D_3+D_2D_4$ and $\gamma=D_1D_2$. Since $D_i^2=0$ and $\int_X D_1D_2D_3D_4=1$, one has $Z^2=2$, $\gamma Z=\gamma^2=0$. The Schur residual is zero, yet pairing against $D_3D_4$ gives one for $\gamma$ and zero for $Z$. This is a failure of the scalar test even with algebraic inputs.
+
+For the positive cubic plane frame, orthogonal projection yields the Schur residual $\langle\gamma,\gamma\rangle-b^\top G^{-1}b$, evaluated explicitly on $G=\bigl(\begin{smallmatrix}3&1\\1&3\end{smallmatrix}\bigr)$. (c) The quartic case can be counted directly. The surviving monomials have unused exponents between zero and $2-e_i$, totaling two. Each such vector determines the degree-four multiplier by subtraction. At $(p,d)=(2,4)$, where $n_2+n_1+n_0=6$ and $2n_2+n_1=6$ force $n_0=n_2$ and $[t^2](1+t+t^2)^{n_0}(1+t)^{n_1}=n_2+\binom{6-n_2}{2}=(n_2^2-9n_2+30)/2$.
 \end{proof}
 
 % \uses{thm:h_griffiths_dissolution,thm:h_ten_interrogative_eversion}
@@ -155,6 +195,8 @@ Let $X_d^{2p}=\bigl\{\sum_{i=0}^{2p+1}x_i^d=0\bigr\}\subset\Pbb^{2p+1}$ ($p\ge1$
 \[
  R(F)\;=\;\Q[x_0,\dots,x_{2p+1}]/(x_0^{d-1},\dots,x_{2p+1}^{d-1}).
 \]
+Here codimension means rank of the infinitesimal multiplication map for the indicated residue vector. The rational polynomial basis computes its complex rank by base extension. A rational polynomial representative in this chart does not by itself identify a rational Betti class, prove smoothness of its locus or construct a Chow cycle.
+
 For every primitive middle basis monomial $\gamma=x^e\in R(F)_{(p+1)(d-2)}$ ($0\le e_i\le d-2$, $\sum e_i=(p+1)(d-2)$), the exact infinitesimal Noether--Lefschetz codimension equals the complementary-box generating-function coefficient
 \[
  \operatorname{codim}_{\mathrm{NL}}(x^e)
@@ -186,7 +228,11 @@ Passing from a single degree-$4$ fourfold to every even-dimensional Fermat hyper
 
 % \uses{thm:h_frame_trace,thm:h_dominance,prop:h_cubic_k3,prop:h_weil,thm:h_griffiths_dissolution,thm:h_ten_interrogative_eversion,thm:h_fermat_all_dim_codim_law}
 \begin{remark}[Exact Open Frontier; Open]\label{open:hodge_endpoint}
-For every smooth projective complex variety $X$, codimension $p\ge2$, and horizontal rational $(p,p)$-section $\alpha$ on an irreducible Hodge-locus family $\pi:\mathcal X\to S$, supply actual signed Chow witnesses of bounded degree and denominator on a Zariski-dense subset (or on a very general / field-generic fiber) so that Theorem~\ref{thm:h_dominance} and Theorem~\ref{thm:h_frame_trace}(b) produce a proper dominating relative cycle specializing cleanly to $\alpha$ on~$X$.
+For every smooth projective complex variety and every horizontal rational Hodge section of codimension at least two on an irreducible Hodge-locus family, produce actual signed algebraic cycle witnesses.
+
+For $\pi:\mathcal X\to S$ and a rational $(p,p)$-section $\alpha$, require uniform degree and denominator bounds on a Zariski-dense subset, or witnesses on a very general or field-generic fiber.
+
+The witnesses must yield a proper dominating relative Chow cycle and specialize to the prescribed class on the original variety.
 \end{remark}
 
 \section*{Verification}
