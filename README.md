@@ -1,4 +1,17 @@
-# Hodge conjecture — from cohomology to algebraic cycle witnesses
+# Hodge Conjecture — Dual Frames, Fermat Codimension Laws & Algebraic Cycle Witnesses
+
+**A closed-form complementary-box polynomial gives the exact Noether–Lefschetz Hodge codimension for every dimension and degree of Fermat hypersurfaces (verified across all `141` Fermat quartic types in Lean 4 and exact $\mathbb{Q}$-RREF), while on a cubic fourfold containing a plane the cycle `3[P] − h²` pairs to `0` with the hyperplane square yet carries self-intersection `24`.** This repository combines a pure-`Init` Lean 4 kernel, exact rational/exterior-algebra verifiers, and an `amsart` manuscript on dual frames, integral trace obstructions, and bounded signed-cycle Chow families — while keeping the general rational Hodge conjecture explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md).
+
+## Headline Findings
+
+Every theorem below is verified by Lean 4 and exact $\mathbb{Z}/\mathbb{Q}$ computation (`./verify_all.sh`); universal bounded-degree signed Chow witnesses ($p \ge 2$) remain explicitly open.
+
+| Finding | Bottom-Line Result | Verification | Source |
+|---|---|---|---|
+| **Universal All-Dimension Fermat Codimension Law** | Proves the closed-form complementary-box law $[t^{pd-2p-2}]\prod (1-t^{d-1-e_i})/(1-t)$ across arbitrary dimension and degree — specializing to $(n_2^2 - 9n_2 + 30)/2 \in \{15, 11, 8, 6\}$ across **all `141` Fermat quartic types**. | Lean 4 (`fermat_universal_box_all_verified_hypersurfaces`, `fermat_quartic_nl_codimension_closed_form`) + exact $\mathbb{Q}$-RREF `H6` | [`arxiv_submission/Hodge_Residual.tex`](arxiv_submission/Hodge_Residual.tex) · [`lean/HodgeKernel/FrameAndTrace.lean`](lean/HodgeKernel/FrameAndTrace.lean) |
+| **Hyperplane-Invisible Cubic-Fourfold Cycle (`Prop 3`)** | On a cubic fourfold containing a plane, $3[P] - h^2$ pairs to **`0`** with $h^2$ yet has self-intersection **`24`** (lattice $\det = 8$); first-order plane motions span `9` of `10` cubic terms, proving marked plane cubics form a smooth **`54`-dimensional** divisor inside `55`-dimensional cubics. | Lean 4 (`cubic_fourfold_plane_lattice`, `fermat_codim_and_hamming_sections`) + `H1, H2, H4` | [`examples/worked_run.py`](examples/worked_run.py) |
+| **Integral Trace Obstruction & Modular Recovery (`Thm 1`)** | On degree-$N$ finite-flat covers, normalized trace $T = q_*/N$ splits rational residuals as $r = q^*(Tr)+\delta$, while integrally a downstairs witness exists iff $N \mid q_*r$ — and modular image counts recover the entire finite-free obstruction group. | Lean 4 (`normalized_trace_lens_split`, `integral_trace_obstruction`) + `H1, H4` | [`SCENE.md`](SCENE.md#retain-the-integral-trace-obstruction-instead-of-dividing-it-away) |
+| **Weil Classes on $E^4$ & Signed-Cycle Dominance (`Thm 2, Prop 4`)** | Constructs explicit divisor-intersection Weil classes in $\bigwedge^4 \mathbb{Z}^8$, proves Zariski-dense bounded signed-cycle witnesses lift to a dominating proper Chow component (recovering Lefschetz `(1,1)`), and separates spaces with equal Betti numbers by cup product. | Exact $\bigwedge^4 \mathbb{Z}^8$ verifier `H3, H5` + Lean 4 | [`explore/verification/verify_hodge_frames_and_weil.py`](explore/verification/verify_hodge_frames_and_weil.py) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) |
 
 **A hyperplane reading can miss an actual algebraic cycle.** Take three copies of a plane on a smooth cubic fourfold and subtract a section by two general hyperplanes. Both sides have degree three. Their difference pairs to zero with the hyperplane square but has self-intersection 24. The [worked example](examples/worked_run.py) checks the plane's equations and shows which deformation loses that witness.
 
