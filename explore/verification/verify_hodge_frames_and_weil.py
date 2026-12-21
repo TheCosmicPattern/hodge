@@ -352,7 +352,7 @@ def check_h5_griffiths_jacobian_and_cup_separation():
         rec(0, deg, [])
         return res
 
-    def griffiths_codim(num_vars, d, deg_a, deg_v, alpha_dict):
+    def multiplication_matrix(num_vars, d, deg_a, deg_v, alpha_dict):
         Bv = fermat_basis(num_vars, d, deg_v)
         Bt = fermat_basis(num_vars, d, deg_a + deg_v)
         t_idx = {m: i for i, m in enumerate(Bt)}
@@ -362,7 +362,11 @@ def check_h5_griffiths_jacobian_and_cup_separation():
                 prod = tuple(a + b for a, b in zip(ma, mv))
                 if all(e <= d - 2 for e in prod):
                     M[t_idx[prod]][j] += coeff
-        return rat_rank(M), len(Bv), len(Bt)
+        return M, Bv
+
+    def griffiths_codim(num_vars, d, deg_a, deg_v, alpha_dict):
+        matrix, basis = multiplication_matrix(num_vars, d, deg_a, deg_v, alpha_dict)
+        return rat_rank(matrix), len(basis), len(matrix)
 
     rk_k3, dv_k3, dt_k3 = griffiths_codim(4, 4, 4, 4, {(2, 2, 0, 0): Fraction(1)})
     rk_c4, dv_c4, dt_c4 = griffiths_codim(6, 3, 3, 3, {(1, 1, 1, 0, 0, 0): Fraction(1)})
@@ -374,6 +378,20 @@ def check_h5_griffiths_jacobian_and_cup_separation():
     assert (dv_c4, dt_c4, rk_c4) == (20, 1, 1)
     assert (dv_q4, dt_q4) == (90, 21)
     assert (rk_q4_6, rk_q4_8, rk_q4_15) == (6, 8, 15)
+
+    # Each K3 residue imposes one condition, but the allowed directions
+    # differ. Test the columns returned by the actual multiplication.
+    a, b = (2, 2, 0, 0), (0, 0, 2, 2)
+    rows = []
+    for sign in (1, -1):
+        matrix, basis = multiplication_matrix(4, 4, 4, 4, {a: 1, b: sign})
+        row, = matrix
+        va, vb = row[basis.index(a)], row[basis.index(b)]
+        assert (va, vb) == (sign, 1)
+        assert va - sign * vb == 0 and va + sign * vb == 2 * sign
+        assert rat_rank(matrix) == 1
+        rows.append(row)
+    assert rat_rank(rows) == 2 and len(basis) - rat_rank(rows) == 17
 
     # Quotient the square lattice by x+2y = 0 mod 7. Subdivide each square
     # on its (1,1) diagonal and use clockwise orientation on both triangles.
@@ -422,8 +440,9 @@ def check_h5_griffiths_jacobian_and_cup_separation():
     det_torus = product[0][0] * product[1][1] - product[0][1] * product[1][0]
     det_wedge = wedge[0][0] * wedge[1][1] - wedge[0][1] * wedge[1][0]
     assert (det_torus, det_wedge) == (49, 0)
-    return (f"H5 PASS: Jacobian-ring multiplication ranks: K3(1/1), Cubic4(1/1), "
-            f"Quartic4 90-dim moduli codims=({rk_q4_6}, {rk_q4_8}, {rk_q4_15})/21; "
+    return (f"H5 PASS: K3: 18 of 19 dimensions remain for either residue, 17 for both; "
+            f"cubic fourfold rank {rk_c4}; quartic fourfold ranks {rk_q4_6}, {rk_q4_8}, {rk_q4_15} "
+            f"from {dv_q4} deformation dimensions into {dt_q4}; "
             f"torus pairing determinant {det_torus} on lattice displacements, "
             f"1 in an integral basis; wedge determinant {det_wedge}")
 

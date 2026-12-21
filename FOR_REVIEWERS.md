@@ -12,7 +12,7 @@
    - `H4`: on the same three sheets, $(2,1,0)$ has integral mean 1 and $(1,0,0)$ has mean $1/3$. Both residuals sum to zero. Only the first decomposition is integral. Lean's `three_sheet_integral_trace` proves the divisibility criterion for every integer triple.
    - For the K3 diagonal in part (c) of `prop:h_cubic_k3`, take $h^2=2$ and $e,f$ perpendicular to $h$. The primitive part of $h+e$ is $e$. In the basis $(h,h+e,f)$ this changes $(0,1,0)$ to $(-1,1,0)$. Exchange the first two basis vectors: now the first vector pairs to zero with $h$, yet the projection still divides by $h^2=2$. The same output $e$ has coordinates $(1,0,0)$. Run `python3 examples/worked_run.py` for all three coordinate checks.
 
-   - `H5` evaluates the cup product on the same fourteen oriented torus triangles with two choices of integral cocycles. The coordinate displacements give determinant 49. Cocycles with unit periods on the two generating loops give determinant 1. On the wedge, both circle cocycles vanish on the sphere and the pairing has rank zero. The difference in rank survives the choice of basis.
+   - `H5`: try imposing both quartic K3 residue conditions. Each has rank one and permits 18 deformation dimensions. The two computed rows are independent and permit 17 dimensions together. The same check evaluates the cup product on fourteen oriented torus triangles. Coordinate displacements give determinant 49, while cocycles with unit periods give determinant 1. On the wedge, both circle cocycles vanish on the sphere and the pairing has rank zero.
 
 ## Questions about the proofs
 

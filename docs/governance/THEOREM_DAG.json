@@ -37,7 +37,7 @@
       ]
     },
     "thm:h_ten_interrogative_eversion": {
-      "name": "Weil-involution Hodge-Riemann packing, cyclic type projection and definite cycle-span test, and all-141 Fermat quartic codimension law",
+      "name": "Weil involution, cyclic type projection, definite cycle spans and the first-order ranks of all 141 Fermat quartic monomials",
       "standing": "unconditional",
       "deps": [
         "prop:h_cubic_k3",
@@ -45,7 +45,7 @@
       ]
     },
     "thm:h_fermat_all_dim_codim_law": {
-      "name": "Universal all-dimension, all-degree Fermat complementary-box Noether-Lefschetz codimension law",
+      "name": "Counting infinitesimal Hodge conditions for Fermat monomials by complementary exponents",
       "standing": "unconditional",
       "deps": [
         "thm:h_griffiths_dissolution",
