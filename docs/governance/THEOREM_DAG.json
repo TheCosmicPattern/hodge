@@ -3,7 +3,7 @@
   "paper": "arxiv_submission/Hodge_Residual.tex",
   "nodes": {
     "thm:h_frame_trace": {
-      "name": "Dual-frame correspondence projector and normalized-trace implicit lens",
+      "name": "Projection onto a cycle span and descent by normalized trace",
       "standing": "unconditional",
       "deps": []
     },

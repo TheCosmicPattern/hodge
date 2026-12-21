@@ -273,7 +273,7 @@ def check_h3_weil_classes_exact_exterior():
 
 
 def check_h4_trace_lens_and_k3():
-    """H4: Normalized-trace implicit lens (Q vs Z failing twin) and K3 diagonal projector."""
+    """Check trace decompositions and the primitive K3 projection in three bases."""
     # Degree N=3 finite-flat cover over Q: q^*: x -> (x, x, x), T: (a,b,c) -> (a+b+c)/3.
     r = (Fraction(5, 2), Fraction(-1, 2), Fraction(2, 1))
     Tr = sum(r) / 3
@@ -290,6 +290,21 @@ def check_h4_trace_lens_and_k3():
         assert sum(residual) == 0
         assert tuple(mean + x for x in residual) == upstairs
         assert all(x.denominator == 1 for x in residual) == (sum(upstairs) % 3 == 0)
+
+    # On Z/4 take pullback and pushforward with product two. Enumerate
+    # decompositions of zero from both summands, before identifying witnesses.
+    for pull, push, expected in ((1, 2, {(0, 0), (2, 2)}), (2, 1, {(0, 0)})):
+        witnesses = set()
+        decompositions = set()
+        for b in range(4):
+            image = pull * b % 4
+            assert push * image % 4 == 2 * b % 4
+            for residual in range(4):
+                if (image + residual) % 4 == 0 and push * residual % 4 == 0:
+                    witnesses.add(b)
+                    decompositions.add((image, residual))
+        assert witnesses == {0, 2}
+        assert decompositions == expected
 
     # P(v) = v - (<h,v>/<h,h>) h. Use the same three coordinates first
     # in (h,e,f), with e,f perpendicular to h, then in (h,h+e,f).
@@ -315,6 +330,7 @@ def check_h4_trace_lens_and_k3():
     # Erasing its first coordinate twice fixes it, yet <h,h+e> = 2.
     assert primitive((0, 1, 0), (1, 0, 0), (2, 2, 0)) == (-1, 1, 0)
     return ("H4 PASS: degree-three diagonal coefficients 1 and 1/3; "
+            "two downstairs witnesses give two or one upstairs decompositions modulo four; "
             "the primitive part of h+e is e in all three bases.")
 
 
