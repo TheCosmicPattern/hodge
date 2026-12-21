@@ -1,12 +1,12 @@
 # Hodge Conjecture — Dual Frames, Fermat Codimension Laws & Algebraic Cycle Witnesses
 
-> **Location:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › Scale IV (Infinite Frontiers) › **`hodge`** · **Resolution:** Lean 4 Kernel, Exact $\mathbb{Q}$-RREF & `amsart` Manuscript · **Mode:** Attack Open Frontiers · **Peers:** [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) (Weil involution $\mathcal{S}_V$) · [`bsd`](https://github.com/TheCosmicPattern/bsd) (modular homology & integral obstructions) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals) (exact $\mathbb{Z}/\mathbb{Q}$ lattices)
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [Scene Atlas: Crossing scales](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales) › **`hodge`** · [`SCENE.md`](SCENE.md) · [Worked Example](examples/worked_run.py) · [Open Statements](OPEN_STATEMENTS.md) · Peers: [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction) · [`bsd`](https://github.com/TheCosmicPattern/bsd) · [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals)
 
-**A hyperplane reading can miss an actual algebraic cycle, and rational trace division discards integral divisibility — retaining dual frames, Weil-involution packing, and integral trace obstructions yields exact all-dimension Fermat laws while separating cohomological projectors from genuine algebraic cycles.** Inside [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern)'s 16-repository loop, this Scale IV frontier combines a pure-`Init` Lean 4 kernel, exact rational/exterior-algebra verifiers, and an `amsart` manuscript while keeping the general rational Hodge conjecture explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md).
+**A hyperplane reading can miss an actual algebraic cycle: on a smooth cubic fourfold containing a plane, $3[P] - h^2$ pairs to `0` with $h^2$ yet carries self-intersection `24`.** This investigation pairs a pure-`Init` Lean 4 kernel, exact rational/exterior-algebra verifiers, and an `amsart` manuscript to develop dual algebraic frames, all-dimension Fermat Noether–Lefschetz codimension laws (`141` quartic types), integral finite-flat trace obstructions, and bounded-degree relative cycle witnesses — keeping the general rational Hodge conjecture explicitly isolated in [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md) (a cohomological projector is not by itself an algebraic cycle).
 
 ---
 
-## Headline Findings
+## Outstanding Findings
 
 Every theorem below is verified by Lean 4 and exact $\mathbb{Z}/\mathbb{Q}$ computation (`./verify_all.sh`); universal bounded-degree signed Chow witnesses ($p \ge 2$) remain explicitly open:
 
@@ -52,10 +52,10 @@ python3 -B examples/worked_run.py    # five exact examples, H1 through H5
 
 ---
 
-## 3. Navigation & Workshop Synergy
+## 3. Navigation & Peer Repositories
 
 - **Manuscript & Review:** [`arxiv_submission/Hodge_Residual.tex`](arxiv_submission/Hodge_Residual.tex) · [`FOR_REVIEWERS.md`](FOR_REVIEWERS.md) · [`SCENE.md`](SCENE.md) · [`OPEN_STATEMENTS.md`](OPEN_STATEMENTS.md)
 - **Lean 4 & Verifier:** [`lean/HodgeKernel/FrameAndTrace.lean`](lean/HodgeKernel/FrameAndTrace.lean) · [`verify_hodge_frames_and_weil.py`](explore/verification/verify_hodge_frames_and_weil.py)
-- **Workshop Loop:** Shares the Weil involution packing $\mathcal{S}_V$ with [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction), modular-homology torsion recovery with [`bsd`](https://github.com/TheCosmicPattern/bsd), and exact $\mathbb{Z}/\mathbb{Q}$ obstruction checking with [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals).
+- **Peers across [`TheCosmicPattern`](https://github.com/TheCosmicPattern):** Shares the Weil involution packing $\mathcal{S}_V$ with [`relational-distinction`](https://github.com/TheCosmicPattern/relational-distinction), modular-homology torsion recovery with [`bsd`](https://github.com/TheCosmicPattern/bsd), and exact $\mathbb{Z}/\mathbb{Q}$ obstruction checks with [`exact-residuals`](https://github.com/TheCosmicPattern/exact-residuals).
 
 [Explore connected scenes](https://github.com/TheCosmicPattern/TheCosmicPattern/blob/main/ATLAS.md#where-does-the-argument-still-have-to-cross-scales) · [Workshop Root (`TheCosmicPattern`)](https://github.com/TheCosmicPattern/TheCosmicPattern)
