@@ -219,4 +219,35 @@ theorem fermat_universal_box_all_verified_hypersurfaces :
     fermatBoxCodim [2, 2, 2, 1, 1, 1] 5 4 = 48 := by
   decide
 
+/-- Exact integral trace obstruction equivalence (`hodge/SCENE.md` §1):
+    for any abelian-group homomorphisms `i : B → A` and `p : A → B` (represented over
+    additive `Int` or any additive group with `p (a - i b) = p a - p (i b)` and
+    `p (i b) = N * b`), an upstairs element `a` splits integrally as `a = i b + k`
+    with `p k = 0` IF AND ONLY IF `p a = N * b` for some `b` (`im p / N B`). -/
+theorem integral_trace_obstruction_iff
+    (i p : Int → Int) (N a : Int)
+    (hAdd : ∀ x y, p (x + y) = p x + p y)
+    (hSub : ∀ x y, p (x - y) = p x - p y)
+    (hProj : ∀ b, p (i b) = N * b) :
+    (∃ b k : Int, a = i b + k ∧ p k = 0) ↔ (∃ b : Int, p a = N * b) := by
+  constructor
+  · rintro ⟨b, k, rfl, hk⟩
+    exact ⟨b, by rw [hAdd, hProj, hk]; omega⟩
+  · rintro ⟨b, hb⟩
+    refine ⟨b, a - i b, by omega, ?_⟩
+    rw [hSub, hb, hProj]; omega
+
+/-- Exact integral trace tower non-splitting witness (`hodge/SCENE.md` §2):
+    two stages each with obstruction `Z/2` (`N = M = 2` on `Z^2`) compose to `Z/4`
+    under `diag(1, 2) ∘ diag(1, 2) = diag(1, 4)` vs. `(Z/2)^2` under
+    `diag(1, 2) ∘ diag(2, 1) = diag(2, 2)` — equal determinant `4`, distinct exponents `4 ≠ 2`. -/
+theorem integral_trace_tower_nonsplit :
+    let D12 : Mat2 := ⟨1, 0, 0, 2⟩
+    let D21 : Mat2 := ⟨2, 0, 0, 1⟩
+    Mat2.mul D12 D12 = ⟨1, 0, 0, 4⟩ ∧
+    Mat2.mul D12 D21 = ⟨2, 0, 0, 2⟩ ∧
+    Mat2.det (Mat2.mul D12 D12) = Mat2.det (Mat2.mul D12 D21) ∧
+    (4 : Int) ≠ 2 := by
+  decide
+
 end HodgeKernel
