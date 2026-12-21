@@ -1,5 +1,7 @@
 # Hodge classes, cycle witnesses and trace
 
+> **Navigation:** [`TheCosmicPattern`](https://github.com/TheCosmicPattern/TheCosmicPattern) › [`hodge`](README.md) › **`SCENE.md`** · [Worked Example](examples/worked_run.py) · [Reviewer Guide](FOR_REVIEWERS.md) · [Open Statements](OPEN_STATEMENTS.md)
+
 - **Native Scene:** Smooth projective complex varieties $X$ and smooth projective families $\pi : \mathcal{X} \to S$ over algebraic Hodge loci (Cattani–Deligne–Kaplan), rational Chow groups $\mathrm{CH}^p(X)_{\mathbb{Q}}$, cycle-class maps $\operatorname{cl}_X$, intersection pairings $G$, and finite-flat rational trace lenses $T = N^{-1} q_*$.
 - **Retired Carriers:** Abstract finite incidence charts and Fano Hamming sections (`4096`-section obstruction `H9`), blind cohomological projectors lacking Chow lifts, and integral $\mathbb{Z}$-coefficient claims (refuted by Atiyah–Hirzebruch / Kollár).
 
@@ -16,9 +18,9 @@
 
 ## Retain the integral trace obstruction instead of dividing it away
 
-For abelian groups A (upstairs) and B (downstairs) with homomorphisms i:B→A and p:A→B satisfying p i=N id_B, N>0, the rational split is already attained. Before any division, the exact obstruction to writing a as a pulled-back class plus a zero-trace residual is
+For abelian groups $A$ (upstairs) and $B$ (downstairs) with homomorphisms $i : B \to A$ and $p : A \to B$ satisfying $p \circ i = N\,\mathrm{id}_B$, $N > 0$, the rational split is already attained. Before any division, the exact obstruction to writing $a$ as a pulled-back class plus a zero-trace residual is
 
-    A/(i(B)+ker p) ≅ im p / N B.
+$$A / (i(B) + \ker p) \;\cong\; \operatorname{im} p / N B.$$
 
 The map $a\mapsto p(a)\bmod NB$ has image $\operatorname{im}p/NB$. Its kernel consists exactly of $i(B)+\ker p$, since $p(a)=Nb$ implies $p(a-i(b))=0$ and conversely. Multiplication by $N$ kills the quotient. Over the rationals division by $N$ gives the stated splitting.
 
