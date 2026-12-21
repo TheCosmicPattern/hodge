@@ -1,4 +1,9 @@
 import HodgeKernel
+import ResidualObstruction.SceneClosureCommon
+
+-- Mechanically verified cross-repo link to relational-distinction's bare-Init core:
+#check @ResidualObstruction.hodge_e4_degree_four_action_split
+#check @ResidualObstruction.finite_flat_trace_split_exact
 
 private def planeReadings (g : HodgeKernel.Mat2) (x y : Int) : Int × Int :=
   let hyperplane := g.a * x + g.b * y
