@@ -28,7 +28,7 @@ if not __debug__:
 
 
 from fractions import Fraction
-from itertools import product
+from itertools import combinations, product
 from math import isqrt
 import sys
 
@@ -273,6 +273,26 @@ def check_h3_weil_classes_exact_exterior():
         if image == form:
             fixed_by_holomorphic_degree[degree] += 1
     assert fixed_by_holomorphic_degree == [1, 0, 6, 0, 1]
+    # The Hodge Weil operator acts by i on every dz and by -i on every dzbar.
+    # The torus action differs on factors 3 and 4, for either choice of form.
+    basis = [(j, h, dz[j] if h else dzb[j]) for j in range(1, 5) for h in (True, False)]
+    agreements = 0
+    for terms in combinations(basis, 4):
+        form = {0: ONE}
+        for _, _, factor in terms:
+            form = wedge(form, factor)
+        hodge_sign = MONE if sum(h for _, h, _ in terms) % 2 else ONE
+        agrees = pullback(form) == lin_comb([(hodge_sign, form)])
+        assert form and agrees == (sum(j >= 3 for j, _, _ in terms) % 2 == 0)
+        agreements += agrees
+    assert agreements == 38
+
+    # The discrepancy survives restriction to primitive middle cohomology.
+    area = {j: wedge(dx(j), dy(j)) for j in range(1, 5)}
+    polarization = lin_comb([(ONE, a) for a in area.values()])
+    primitive = wedge(lin_comb([(ONE, area[1]), (MONE, area[4])]), wedge(dz[2], dz[3]))
+    assert primitive and not wedge(polarization, primitive)
+    assert pullback(primitive) == primitive  # type (3,1) has Hodge Weil sign -1
     # Notice commuting dzb3 past dz2 gives a minus sign:
     # Omega = -(dz1 ^ dzb3) ^ (dz2 ^ dzb4) = -(B13 - i C13) ^ (B24 - i C24)
     #       = (C13^C24 - B13^B24) + i (B13^C24 + C13^B24)!!
@@ -284,7 +304,7 @@ def check_h3_weil_classes_exact_exterior():
     wrong_sign = lin_comb([(MONE, re_cycle), (MI, im_cycle)])
     assert wrong_sign != Omega
     return ("H3 PASS: among the 16 factor choices, the pullback fixes one (4,0), six (2,2) "
-            "and one (0,4) product. Conjugating the last factor of Omega changes the sign. "
+            "and one (0,4) product. The two actions agree on 38 of 70 basis products. "
             "Re(Omega)=C13^C24-B13^B24, Im(Omega)=B13^C24+C13^B24")
 
 

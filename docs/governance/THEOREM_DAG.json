@@ -22,7 +22,7 @@
       ]
     },
     "prop:h_weil": {
-      "name": "Explicit divisor-intersection Weil classes on E^4",
+      "name": "Divisor intersections and the action of (i,i,-i,-i) on the elliptic fourfold",
       "standing": "unconditional",
       "deps": [
         "thm:h_frame_trace"
@@ -37,7 +37,7 @@
       ]
     },
     "thm:h_ten_interrogative_eversion": {
-      "name": "Weil involution, cyclic type projection, definite cycle spans and the first-order ranks of all 141 Fermat quartic monomials",
+      "name": "Hodge Weil operator, cyclic type projection, definite cycle spans and first-order ranks of 141 Fermat monomials",
       "standing": "unconditional",
       "deps": [
         "prop:h_cubic_k3",
