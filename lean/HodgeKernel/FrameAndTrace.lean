@@ -97,15 +97,42 @@ theorem integral_trace_obstruction (N : Int) (hN : 2 ≤ N) :
     N * 1 ≠ 1 := by
   omega
 
-/-- An integral diagonal subtraction leaves zero trace precisely when
-the sum on the three sheets is divisible by three. -/
+/-- Sum of an arbitrary list of sheet values over `Int`. -/
+def sheetSum : List Int → Int
+  | [] => 0
+  | x :: xs => x + sheetSum xs
+
+/-- Subtracting a uniform constant `b` from every sheet lowers `sheetSum` by `xs.length * b`. -/
+theorem sheetSum_sub_const (xs : List Int) (b : Int) :
+    sheetSum (xs.map (fun x => x - b)) = sheetSum xs - (xs.length : Int) * b := by
+  induction xs with
+  | nil => simp [sheetSum]
+  | cons x rest ih =>
+    simp only [List.map, sheetSum, List.length_cons, ih]
+    have hlen : ((rest.length + 1 : Nat) : Int) * b = (rest.length : Int) * b + b := by
+      have : ((rest.length + 1 : Nat) : Int) = (rest.length : Int) + 1 := by omega
+      rw [this, Int.add_mul, Int.one_mul]
+    rw [hlen]
+    omega
+
+/-- Arbitrary-sheet integral trace criterion: subtracting a uniform integer `b` from every sheet
+    leaves zero sum if and only if the sheet count `xs.length` divides `sheetSum xs`. -/
+theorem n_sheet_integral_trace (xs : List Int) :
+    (∃ b : Int, sheetSum (xs.map (fun x => x - b)) = 0) ↔ ((xs.length : Int) ∣ sheetSum xs) := by
+  constructor
+  · rintro ⟨b, h⟩
+    rw [sheetSum_sub_const] at h
+    exact ⟨b, by omega⟩
+  · rintro ⟨b, h⟩
+    refine ⟨b, ?_⟩
+    rw [sheetSum_sub_const, h]
+    omega
+
+/-- Three-sheet specialization of `n_sheet_integral_trace`. -/
 theorem three_sheet_integral_trace (x y z : Int) :
     (∃ b : Int, (x - b) + (y - b) + (z - b) = 0) ↔ 3 ∣ x + y + z := by
-  constructor
-  · intro ⟨b, h⟩
-    exact ⟨b, by omega⟩
-  · intro ⟨b, h⟩
-    exact ⟨b, by omega⟩
+  have h := n_sheet_integral_trace [x, y, z]
+  simpa [sheetSum, Int.add_assoc] using h
 
 /-- Numerical identities used in the Fermat examples. H2 constructs the tangent
 matrix and identifies the missing monomial; the equality of dimensions alone
@@ -237,17 +264,30 @@ theorem integral_trace_obstruction_iff
     refine ⟨b, a - i b, by omega, ?_⟩
     rw [hSub, hb, hProj]; omega
 
-/-- Exact integral trace tower non-splitting witness (`hodge/SCENE.md` §2):
-    two stages each with obstruction `Z/2` (`N = M = 2` on `Z^2`) compose to `Z/4`
-    under `diag(1, 2) ∘ diag(1, 2) = diag(1, 4)` vs. `(Z/2)^2` under
-    `diag(1, 2) ∘ diag(2, 1) = diag(2, 2)` — equal determinant `4`, distinct exponents `4 ≠ 2`. -/
+/-- Universal arbitrary-degree integral trace tower non-splitting theorem (`hodge/SCENE.md` §2):
+    for EVERY degree `N ≥ 2`, `diag(1, N)^2 = diag(1, N^2)` (cyclic `Z/N^2`) and
+    `diag(1, N) * diag(N, 1) = diag(N, N)` (split `(Z/N)^2`) share identical determinant `N^2`
+    yet have strictly distinct exponents `N^2 ≠ N`. -/
+theorem integral_trace_tower_nonsplit_general (N : Int) (hN : 2 ≤ N) :
+    let D1N : Mat2 := ⟨1, 0, 0, N⟩
+    let DN1 : Mat2 := ⟨N, 0, 0, 1⟩
+    Mat2.mul D1N D1N = ⟨1, 0, 0, N * N⟩ ∧
+    Mat2.mul D1N DN1 = ⟨N, 0, 0, N⟩ ∧
+    Mat2.det (Mat2.mul D1N D1N) = Mat2.det (Mat2.mul D1N DN1) ∧
+    N * N ≠ N := by
+  dsimp only [Mat2.mul, Mat2.det]
+  refine ⟨by congr 1 <;> omega, by congr 1 <;> omega, by grind, ?_⟩
+  have hmul : 2 * N ≤ N * N := Int.mul_le_mul_of_nonneg_right hN (by omega)
+  omega
+
+/-- Degree-2 specialization (`N = 2`) of `integral_trace_tower_nonsplit_general`. -/
 theorem integral_trace_tower_nonsplit :
     let D12 : Mat2 := ⟨1, 0, 0, 2⟩
     let D21 : Mat2 := ⟨2, 0, 0, 1⟩
     Mat2.mul D12 D12 = ⟨1, 0, 0, 4⟩ ∧
     Mat2.mul D12 D21 = ⟨2, 0, 0, 2⟩ ∧
     Mat2.det (Mat2.mul D12 D12) = Mat2.det (Mat2.mul D12 D21) ∧
-    (4 : Int) ≠ 2 := by
-  decide
+    (4 : Int) ≠ 2 :=
+  integral_trace_tower_nonsplit_general 2 (by decide)
 
 end HodgeKernel
