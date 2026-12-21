@@ -28,6 +28,7 @@ if not __debug__:
 
 
 from fractions import Fraction
+from itertools import product
 from math import isqrt
 import sys
 
@@ -211,7 +212,8 @@ def check_h3_weil_classes_exact_exterior():
     dz = {j: lin_comb([(ONE, dx(j)), (I, dy(j))]) for j in range(1, 5)}
     dzb = {j: lin_comb([(ONE, dx(j)), (MI, dy(j))]) for j in range(1, 5)}
 
-    # Divisor classes D_{jk}(s) = pullback of dx ^ dy under (z_j + s z_k) minus dx_j^dy_j + dx_k^dy_k:
+    # Subtract the two factor contributions from the pullback of the area form.
+    # Their coefficients are 1 and |s|^2, respectively.
     # For s=1: (dx_j + dx_k) ^ (dy_j + dy_k) - dx_j^dy_j - dx_k^dy_k = dx_j^dy_k + dx_k^dy_j  (= C_{jk})
     # For s=i: (dx_j - dy_k) ^ (dy_j + dx_k) - dx_j^dy_j - dx_k^dy_k = dx_j^dx_k - dy_k^dy_j = dx_j^dx_k + dy_j^dy_k (= B_{jk})
     def C_div(j, k):
@@ -258,6 +260,19 @@ def check_h3_weil_classes_exact_exterior():
     # Conjugating just the last factor changes the sign of the pullback.
     changed = wedge(wedge(dz[1], dz[2]), wedge(dzb[3], dz[4]))
     assert changed and pullback(changed) == lin_comb([(MONE, changed)])
+    # In this family each product uses exactly one one-form from each factor.
+    # Conjugating a further factor reverses the sign again, but changes the type.
+    fixed_by_holomorphic_degree = [0] * 5
+    for choices in product((False, True), repeat=4):
+        form = {0: ONE}
+        for j, holomorphic in enumerate(choices, 1):
+            form = wedge(form, dz[j] if holomorphic else dzb[j])
+        degree = sum(choices)
+        image = pullback(form)
+        assert form and image == lin_comb([(MONE if degree % 2 else ONE, form)])
+        if image == form:
+            fixed_by_holomorphic_degree[degree] += 1
+    assert fixed_by_holomorphic_degree == [1, 0, 6, 0, 1]
     # Notice commuting dzb3 past dz2 gives a minus sign:
     # Omega = -(dz1 ^ dzb3) ^ (dz2 ^ dzb4) = -(B13 - i C13) ^ (B24 - i C24)
     #       = (C13^C24 - B13^B24) + i (B13^C24 + C13^B24)!!
@@ -268,7 +283,8 @@ def check_h3_weil_classes_exact_exterior():
     # Failing twin: dropping the permutation sign (forgetting to commute dzb3 past dz2) fails!
     wrong_sign = lin_comb([(MONE, re_cycle), (MI, im_cycle)])
     assert wrong_sign != Omega
-    return ("H3 PASS: pullback fixes Omega; conjugating its last factor changes the sign. "
+    return ("H3 PASS: among the 16 factor choices, the pullback fixes one (4,0), six (2,2) "
+            "and one (0,4) product. Conjugating the last factor of Omega changes the sign. "
             "Re(Omega)=C13^C24-B13^B24, Im(Omega)=B13^C24+C13^B24")
 
 
