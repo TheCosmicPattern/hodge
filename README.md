@@ -8,7 +8,7 @@
 
 ## Outstanding Findings
 
-Every theorem below is verified by Lean 4 and exact $\mathbb{Z}/\mathbb{Q}$ computation (`./verify_all.sh`); universal bounded-degree signed Chow witnesses ($p \ge 2$) remain explicitly open:
+[When does the family supply its own bound?](SCENE.md#when-does-the-family-supply-its-own-bound) A nonmeagre or positive-measure locus of signed witnesses forces a common degree bound and denominator. For a lattice basis the witnesses can even start on different such loci. The [geometric argument](arxiv_submission/Hodge_Residual.tex) uses relative Chow varieties. The table identifies the individual Lean lemmas and exact computations. Existence for arbitrary horizontal classes in codimension at least two remains open.
 
 | Finding | Bottom-Line Verified Result | Verification | Source |
 |---|---|---|---|
