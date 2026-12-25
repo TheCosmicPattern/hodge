@@ -44,6 +44,16 @@ It follows that $O$ has a subgroup $Nq(B)/(NM C)$ killed by $M$, with quotient $
 
 For $A=B=C=\mathbb Z$, $p=q=\mathrm{id}$ and $i=j=2\,\mathrm{id}$, both individual obstructions are $\mathbb Z/2$, whereas the composite obstruction is $\mathbb Z/4$. Contrast the actual maps $p=2\,\mathrm{id},i=\mathrm{id},q=\mathrm{id},j=2\,\mathrm{id}$: the first obstruction is zero and the composite is $\mathbb Z/2$. The relevant relation is the group inclusion filtration, not the degrees considered in isolation. With actual finite-flat maps the projection formulas must hold in the chosen category. This constructs the integral obstruction filtration; it does not assert geometric descent of arbitrary Hodge classes. The [integral homotopy scene](https://github.com/TheCosmicPattern/bsd/blob/main/SCENE.md#which-scalar-annihilators-actually-have-an-integral-homotopy) likewise needs its actual integral groups, not merely the annihilator.
 
+### Which aspects of a transformation does the integral reading distinguish?
+
+The two preceding tower examples can be generated from one diagonal operator, not two unrelated operators. Put $D=\operatorname{diag}(a,b)$, with positive integers $a,b$, and let $Q$ be the integral quarter-turn $(x,y)\mapsto(-y,x)$, while $J$ exchanges the coordinates. Both give $QDQ^{-1}=JDJ^{-1}=\operatorname{diag}(b,a)$, although their determinants are respectively $+1$ and $-1$. The conjugated operator therefore does not discern the chirality of the transformation.
+
+The aligned and exchanged compositions have the same determinant but differ by
+$D^2-DQDQ^{-1}=(a-b)\operatorname{diag}(a,-b).$
+For $a=1,b=2$ this is $\operatorname{diag}(-1,2)$; the composite cokernels are respectively $\mathbb Z/4$ and $(\mathbb Z/2)^2$. The [BSD torsion profile](https://github.com/TheCosmicPattern/bsd/blob/main/SCENE.md#how-can-an-attained-annihilator-reveal-the-entire-finite-torsion-profile) distinguishes them by their multiplication-by-two kernels, of sizes two and four.
+
+Retain the containing affine frame as well: for a translation $\tau_t(x)=x+t$, the order differential $Q\tau_t(x)-\tau_tQ(x)=(Q-I)t$ is independent of $x$. At a half-turn it is $-2t$; at a quarter-turn it is $(-t_x-t_y,t_x-t_y)$. This differential is a reading of the interaction, not the relation itself. The idealized glyph aspects b, d, p, q provide a spatial witness: half-turns preserve oriented chirality, reflections reverse it, and translations change frame-relative offsets without changing internal chirality. No historical glyph semantics or geometric Hodge realization is inferred from this affine calculation.
+
 ### Discern the trace obstruction through modular image counts
 
 Write $G=\mathrm{im}p\subseteq B$, which contains $NB$. For any abelian group $B$ (without requiring $B$ to be finite-free), the integral CRT decomposes $B/NB$ as the direct sum of $B/\ell^aB$ over the actual prime powers $\ell^a\parallel N$: the maps are simultaneous reduction, with the inverse given by integer CRT coefficients. The subgroup $O=G/NB$ is closed under these same integer projections. Its $\ell$-primary group is therefore exactly the image $J=\mathrm{im}(G\to B/\ell^aB)$. This holds even with torsion already downstairs.
