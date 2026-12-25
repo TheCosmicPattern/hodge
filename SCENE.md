@@ -16,6 +16,23 @@
 | Primitive middle cohomology, the tested cycle span, and Fermat monomials | Weil operator, Schur residual and complementary-box coefficients | Odd Hodge offsets, projection onto a definite span, and rank of multiplication | A cyclic average isolates middle type. The plane has squared distance $8/3$ from the hyperplane span. The quartic fourfold's 141 monomials have ranks 6, 8, 11 or 15 (Theorems 6–7). | An even nonzero offset passes the sign test. On $(\mathbb P^1)^4$ a nonzero class can have zero Schur residual square. H6 checks both cases. |
 | Arbitrary $(X, p \ge 2, \alpha)$ | Universal relative Chow lift `H-R4` | Rational Hodge surjectivity | Dominating proper cycle cover | Tracked `open` in `THEOREM_DAG.json` (`LTX-0`) |
 
+## When does the family supply its own bound?
+
+Use the hypotheses of [Theorem 2(a)](arxiv_submission/Hodge_Residual.tex). Fix a relative projective embedding of a smooth projective family over a smooth irreducible complex quasi-projective base $S$. Let $W$ be the locus where a single-valued flat rational $(p,p)$ section has a signed algebraic representative after clearing denominators. Allow both degree and denominator to vary freely at every point.
+
+**Dichotomy.** Either one proper relative Chow component of signed pairs dominates $S$ with one denominator and one degree bound, or $W$ is meagre and has measure zero for every smooth volume density. In particular, positive measure or nonmeagreness alone supplies both bounds.
+
+**Proof.** Group witnesses by positive integer denominator and the two nonnegative integer degrees. Each group has finitely many closed algebraic images by the component argument of Theorem 2(a). If none dominates, each image is nowhere dense in the complex topology and has measure zero by stratification into smooth pieces of lower real dimension. There are only countably many images. Conversely a dominating proper component covers every point. This also proves that avoiding containment in a countable union of proper closed subvarieties suffices. Zariski density alone cannot justify the countable step, as the integers in the complex line illustrate.
+
+**Simultaneous consequence.** Take the integral lattice of global flat sections of type $(p,p)$ modulo torsion. Evaluation at one point embeds it in a finite-rank free group, so choose a basis $a_i$. Suppose each basis section separately has a nonmeagre witness locus, possibly on different sets. Choose dominating components with denominators $m_i$ and degree bounds $D_i$ by the dichotomy. Their fibre product over $S$ is proper and surjective. Finitely many closed images cover the irreducible base, so one irreducible component still dominates. On this common parameter space, put $m=\mathrm{lcm}_i m_i$. For every integral combination,
+
+$$
+m\sum_i n_i a_i\quad\text{has signed representatives of degrees at most}\quad
+\sum_i |n_i|(m/m_i)D_i .
+$$
+
+Repeat each pair with the indicated multiplicity and exchange its two sides for negative coefficients. The zero lattice uses the empty cycle and $m=1$. The linear growth is necessary in any direction of nonzero hyperplane degree, since the absolute difference of the two degrees is then linear in the multiple. A dominating parameter space supplies simultaneous fibrewise choices. A global section of that space and the initial abundance of witnesses in higher codimension remain separate questions.
+
 ## Retain the integral trace obstruction instead of dividing it away
 
 For abelian groups $A$ (upstairs) and $B$ (downstairs) with homomorphisms $i : B \to A$ and $p : A \to B$ satisfying $p \circ i = N\,\mathrm{id}_B$, $N > 0$, the rational split is already attained. Before any division, the exact obstruction to writing $a$ as a pulled-back class plus a zero-trace residual is
