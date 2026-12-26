@@ -6,6 +6,8 @@
 
 ---
 
+[Which classes persist across the family?](SCENE.md#what-does-every-fibre-have-in-common) Even when the represented classes vary, a lower bound on their rank among global flat sections on a nonmeagre locus transfers to the common lattice. The exceptional fibres retain their additional classes.
+
 ## Outstanding Findings
 
 [When does the family supply its own bound?](SCENE.md#when-does-the-family-supply-its-own-bound) A nonmeagre or positive-measure locus of signed witnesses forces a common degree bound and denominator. For a lattice basis the witnesses can even start on different such loci. The [geometric argument](arxiv_submission/Hodge_Residual.tex) uses relative Chow varieties. The table identifies the individual Lean lemmas and exact computations. Existence for arbitrary horizontal classes in codimension at least two remains open.
