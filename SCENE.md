@@ -33,6 +33,20 @@ $$
 
 Repeat each pair with the indicated multiplicity and exchange its two sides for negative coefficients. The zero lattice uses the empty cycle and $m=1$. The linear growth is necessary in any direction of nonzero hyperplane degree, since the absolute difference of the two degrees is then linear in the multiple. A dominating parameter space supplies simultaneous fibrewise choices. A global section of that space and the initial abundance of witnesses in higher codimension remain separate questions.
 
+### What does every fibre have in common?
+
+Let $\Lambda$ be the whole lattice of global flat sections just considered. For each $s$, let $A_s\subseteq\Lambda$ consist of sections represented at $s$ after clearing denominators, and put $A=\bigcap_s A_s$. Each $A_s$ is a saturated subgroup. Add signed representatives after clearing a common denominator, exchange signs for negatives, and absorb any nonzero integer multiple into the denominator. Thus $A$ is saturated as well.
+
+**Without any abundance assumption**, one countable union $E$ of proper closed algebraic subsets suffices for
+
+$$
+A_s=A\quad(s\notin E),\qquad A\subseteq A_s\quad(s\in E).
+$$
+
+Indeed for every $a\in\Lambda\setminus A$, the first alternative of the dichotomy is impossible. Collect the closed witness images for all such $a$. There are countably many because $\Lambda$ has finite rank. Their union is exactly the locus where $A_s$ increases. Every basis element of $A$ has witnesses everywhere, so the simultaneous construction above supplies one parameter space and denominator for the entire common lattice.
+
+One further consequence uses the whole family. If $\operatorname{rank} A_s\ge r$ on any nonmeagre subset, then $\operatorname{rank} A\ge r$ by choosing one point outside $E$. No choice of the same $r$ classes across that subset is required. This concerns the global flat sections. Extra classes confined to a special fibre remain there.
+
 ## Retain the integral trace obstruction instead of dividing it away
 
 For abelian groups $A$ (upstairs) and $B$ (downstairs) with homomorphisms $i : B \to A$ and $p : A \to B$ satisfying $p \circ i = N\,\mathrm{id}_B$, $N > 0$, the rational split is already attained. Before any division, the exact obstruction to writing $a$ as a pulled-back class plus a zero-trace residual is
