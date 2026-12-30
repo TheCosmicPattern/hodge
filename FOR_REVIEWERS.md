@@ -1,12 +1,18 @@
-# Review: results, questions and evidence
+# Which pairing separates two classes?
+
+On a cubic fourfold containing a plane, two opposite classes both have square 24 and degree zero. Pair them with the plane itself. One gives 8, the other −8.
+
+Try $3[P]-h^2$ and $h^2-3[P]$ in [H1 · the cubic plane](arxiv_submission/anc/verify_hodge_frames_and_weil.py). In H6 the missing distinction survives even a zero residual square. Across a family, a Zariski-dense set of fibres with signed cycle witnesses of bounded degree and common denominator suffices for the geometric argument in Theorem 2.
+
+Run `python3 -B tools/check_tex_parity.py --run`. It checks the [manifest](docs/governance/MANIFEST.txt) and runs each manuscript companion alone with the Python standard library. Use `./verify_all.sh` for the worked example, Lean, paper and diagram together.
 
 ## What the checks establish
 
-1. **Lean 4 algebraic proofs** (pure `Init`, warnings treated as errors):
+1. **Lean 4 algebraic proofs** (warnings treated as errors)
    - Run `(cd lean && lake build && lake exe check)`. In the integral span of $h^2$ and $[P]$, a class of degree 8 and square 24 is uniquely $3h^2-[P]$. At degree zero the same square allows both signs of $3[P]-h^2$. The executable shows the plane pairings that distinguish them. For the proof in either direction, see `cubic_plane_degree_square_iff` and the calculation after Proposition 3.
    - Inspect [`lean/HodgeKernel/FrameAndTrace.lean`](lean/HodgeKernel/FrameAndTrace.lean): verifies `dual_frame_adj_mul_eq_det`, `dual_frame_idempotent_scaled`, `cubic_fourfold_plane_lattice`, `normalized_trace_lens_split`, `integral_trace_obstruction`, and `fermat_codim_and_hamming_sections`.
-2. **Exact Rational & Exterior-Algebra Verifier (`explore/verification/verify_hodge_frames_and_weil.py`):**
-   - `H1`: cubic fourfold $G = \begin{pmatrix}3&1\\1&3\end{pmatrix}$ ($\det = 8$), $G^{-1}G = I_2$, hyperplane-invisible class $3[P]-h^2$ of square `24` + hyperplane-only blind failing twin.
+2. **Exact arithmetic and exterior algebra**
+   - `H1` uses $G=\begin{pmatrix}3&1\\1&3\end{pmatrix}$. Its determinant is 8. Multiplying by $( -1,3)^\top$ gives $(0,8)^\top$, so observing the first pairing alone loses the sign.
    - `H2`: two pencils through the Fermat cubic restrict to zero and to $tu_1u_2u_3$ on the marked plane. To see why a nonzero restriction can still permit first-order motion, try $u_1^2u_2$. Choosing the first linear form $-u_2/3$ cancels it. Adding $u_1u_2u_3$ to that same restriction leaves a term every tangent column misses. The nine columns span the full hyperplane of cubics whose $u_1u_2u_3$ coefficient vanishes.
    - H3 pulls back the area form along $z_j+s z_k$. For $s=i$ the second factor contributes once, and for $s=1+i$ it contributes twice. In the chosen form $\Omega$, each of the four one-forms has eigenvalue $i$. Conjugate the last one and the product changes sign. Conjugate the third as well and the sign returns, now on a form of type $(4,0)$. The verifier checks all 16 choices of one form per factor. The divisor intersections in Proposition 4 explain why the real and imaginary parts of $\Omega$ are algebraic.
    - `H4`: on the same three sheets, $(2,1,0)$ has integral mean 1 and $(1,0,0)$ has mean $1/3$. Both residuals sum to zero. Only the first decomposition is integral. Lean's `three_sheet_integral_trace` proves the divisibility criterion for every integer triple. H4 also exchanges identity and doubling on $\mathbb Z/4$. Both diagrams give two downstairs witnesses for zero. Only one diagram has two distinct upstairs decompositions.
@@ -23,9 +29,13 @@
 3. **Why is `Proposition 3(a)` (`G = [[3,1],[1,3]]`) non-circular?**
    Both $z_1 = h^2$ and $z_2 = [P]$ are constructed explicitly as actual algebraic cycles in $\mathrm{CH}^2(X)_{\mathbb{Q}}$ independently of the Hodge conjecture, and the Fermat tangent calculation (`Prop. 3(b)`) proves the incidence family dominates a divisor in the smooth cubic parameter space.
 
+## When zero leaves the class undecided
+
+In [H6 · the Schur test](arxiv_submission/anc/verify_ten_interrogative_eversion.py) on $(\mathbb P^1)^4$, put $Z=D_1D_3+D_2D_4$ and $\gamma=D_1D_2$. Each $D_i^2$ vanishes. Thus $Z^2=2$ and $\gamma Z=\gamma^2=0$. The zero class gives those same last two readings. Intersect with $D_3D_4$ to get 1 for $\gamma$ and 0 for zero. A vanishing Schur residual square proves membership under definiteness on the joint span. Without it, test the residual against a full dual basis.
+
 ## Errata
 
-In Theorem 6, the sign of the Weil operator detects odd offsets from middle type. A nonzero even offset has the same sign as the middle type. Averaging over phases of order greater than $p$ isolates the middle type. The scalar Schur test also requires definiteness on the span of the target and the frame together. H6 compares two algebraic classes with identical scalar readings on $(\mathbb P^1)^4$ and separates them by intersecting with $D_3D_4$.
+In Theorem 6, the sign of the Weil operator detects odd offsets from middle type. A nonzero even offset has the same sign as the middle type. Averaging over phases of order greater than $p$ isolates the middle type. The scalar Schur test needs the definiteness hypothesis above.
 
 ## Questions and verification reports
 
